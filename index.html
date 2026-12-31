@@ -172,8 +172,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
 
 @media(max-width:700px){
  .portada{min-height:600px;background:linear-gradient(#0a0920,#1b1a62 44%,#1b1a62 60%,var(--noche) 60%)}
- .portada img,.portada video{inset:auto 0 60px;height:min(124vw,64%);object-position:57% 50%;-webkit-mask-image:linear-gradient(#0000,#000 9% 86%,#0000);mask-image:linear-gradient(#0000,#000 9% 86%,#0000)}
- .portada video{object-position:39% 50%}
+ .portada img,.portada video{inset:auto 0 60px;height:min(124vw,64%);object-position:85% 50%;-webkit-mask-image:linear-gradient(#0000,#000 9% 86%,#0000);mask-image:linear-gradient(#0000,#000 9% 86%,#0000)}
  .portada::after{content:none}
  .portada p{margin:12px 0 16px;font-size:16px}
  .portada header{padding-top:clamp(68px,10vh,92px)}
@@ -204,7 +203,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
 <body>
 <nav id="menu" aria-label="Main"><a href="#top" aria-label="Scenes in letters, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8l8 8-8 8" fill="none" stroke="#f6e8c9" stroke-width="4"/><path d="M17 7h9v18h-9z" fill="#ff5f4c"/></svg><span>Scenes in letters</span></a><a href="#work">Work</a><a href="#listen">Listen</a><a href="#commissions">Commissions</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <div class="portada" id="top">
- <img src="escenas/ansky.jpg" width="1813" height="1020" fetchpriority="high" alt="A black hole inside a ring of bent light, at dusk over a sea of clouds, with two small cats in helmets lying on a peak">
+ <picture><source srcset="escenas/ansky_celular.jpg" media="(max-width:700px)" width="980" height="1020"><img src="escenas/ansky.jpg" width="1813" height="1020" fetchpriority="high" alt="A black hole inside a ring of bent light, at dusk over a sea of clouds, with two small cats in helmets lying on a peak"></picture>
  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="escenas/ansky_celular.mp4" media="(max-width:700px)"><source src="escenas/ansky.mp4"></video>
  <header>
   <h1>Small scenes made of letters</h1>
@@ -428,7 +427,6 @@ $('pantalla').insertAdjacentHTML('beforeend', JUEGO.trailer ? `<a href="${JUEGO.
 {
  const POSES = { r_lava: [61, 7.6, 40, 38], r_amasa: [72, 9.0, 60, 41], r_estira: [56, 7.0, 64, 43], r_rasca: [70, 5.8, 48, 39], r_cola: [96, 6.4, 66, 56], r_estrella: [50, 6.2, 43, 56], r_musica: [51, 6.4, 40, 39], r_mira: [51, 6.4, 40, 40], r_duerme: [38, 4.8, 42, 53], r_asoma: [38, 4.8, 40, 39], c_musica: [51, 6.4, 46, 42], c_mira: [51, 6.4, 46, 43], c_duerme: [38, 4.8, 44, 55], c_asoma: [38, 4.8, 47, 42], c_saluda: [51, 6.4, 52, 42], c_amor: [19, 2.4, 46, 54], j_musica: [51, 6.4, 87, 42], j_mira: [51, 6.4, 87, 43], j_duerme: [38, 4.8, 87, 55], j_asoma: [38, 4.8, 87, 42], j_saluda: [51, 6.4, 95, 42] };
  const antes = id => $(id)?.previousElementSibling, luego = id => $(id)?.nextElementSibling, ZONAS = [
-  { titulo: [$('work').querySelector('h2'), 'after', .7, .95, 0, 56] },
   { escenas: [luego('work'), 'after', .1, .9, 10, 60], musica: [$('onda'), 'after', .1, .9, 20, 60], canciones: [antes('commissions'), 'after', .1, .9, 10, 60] },
   { pedido: [document.querySelector('.nota'), 'prepend', .2, .85, -36, 60] },
   { arriba: [antes('about'), 'after', .1, .9, 10, 60], abajo: [luego('about'), 'after', .1, .9, 10, 60] },
@@ -445,7 +443,7 @@ $('pantalla').insertAdjacentHTML('beforeend', JUEGO.trailer ? `<a href="${JUEGO.
   l.append(g); junto[como](l); return g;
  };
  const hechas = new Set(), zonas = ZONAS.map(z => Object.entries(z).filter(([, l]) => l[0])).filter(z => z.length);
- baraja(['r', 'r', 'c', 'c', 'j', una(['r', 'c', 'j'])]).slice(0, zonas.length).forEach((quien, i) => {
+ baraja(['r', 'c', 'j', una(['r', 'c']), una(['r', 'c', 'j'])]).slice(0, zonas.length).forEach((quien, i) => {
   const [nombre, lugar] = una(zonas[i]), caben = Object.keys(POSES).filter(p => p[0] === quien && p.endsWith('_asoma') === (nombre === 'pedido') && POSES[p][3] <= lugar[5]);
   const pose = una(caben.filter(p => !hechas.has(p.slice(2)))) || una(caben);
   hechas.add(pose.slice(2)); pon(lugar, pose);
