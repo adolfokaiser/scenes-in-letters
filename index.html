@@ -187,7 +187,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
  .obras figure{border-radius:0}
 }
 @media(max-width:900px){.disco,.juego,.pedido,.fila,#contact .ancho{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.juego{margin-top:92px}}          @media(max-width:700px){
+@media(max-width:600px){.juego{margin-top:92px}}@media(max-width:900px){.nota{margin-top:26px}}          @media(max-width:700px){
  #menu{gap:clamp(0px,1vw,8px)}#menu [href="#about"],#menu [href="#listen"]{display:none}#menu a{flex:none;padding:0 5px;font-size:clamp(14.5px,4.1vw,16px)}#menu a:first-child{margin-left:-6px}
  #commissions .cabeza,#projects .cabeza,#listen .cabeza{padding-inline:0}
  #onda{height:242px;margin-inline:calc(-1*max(5vw,16px));width:100vw}#suena{min-width:104px}
@@ -426,19 +426,31 @@ $('pantalla').insertAdjacentHTML('beforeend', JUEGO.trailer ? `<a href="${JUEGO.
  pon(0);
 }
 {
- const POSES = { lava: [61, 7.6, 40, 38], musica: [51, 6.4, 40, 39], asoma: [38, 4.8, 47, 42], amasa: [72, 9, 60, 41], estira: [56, 7, 64, 43], juntas: [38, 4.8, 87, 55] };
- const LUGARES = {
-  lava: [$('work').querySelector('h2'), 'after', .8, 0], musica: [$('onda'), 'after', .86, 20], asoma: [document.querySelector('.nota'), 'prepend', .84, -36],
-  amasa: [$('about').previousElementSibling, 'after', .3, 12], estira: [document.querySelector('.juego'), 'prepend', .76, 0], juntas: [$('contact').nextElementSibling, 'after', .66, 8],
- };
- for (const [pose, [junto, como, x, sube]] of Object.entries(LUGARES)) {
-  if (!junto) continue;
+ const POSES = { r_lava: [61, 7.6, 40, 38], r_amasa: [72, 9.0, 60, 41], r_estira: [56, 7.0, 64, 43], r_rasca: [70, 5.8, 48, 39], r_cola: [96, 6.4, 66, 56], r_estrella: [50, 6.2, 43, 56], r_musica: [51, 6.4, 40, 39], r_mira: [51, 6.4, 40, 40], r_duerme: [38, 4.8, 42, 53], r_asoma: [38, 4.8, 40, 39], c_musica: [51, 6.4, 46, 42], c_mira: [51, 6.4, 46, 43], c_duerme: [38, 4.8, 44, 55], c_asoma: [38, 4.8, 47, 42], c_saluda: [51, 6.4, 52, 42], c_amor: [19, 2.4, 46, 54], j_musica: [51, 6.4, 87, 42], j_mira: [51, 6.4, 87, 43], j_duerme: [38, 4.8, 87, 55], j_asoma: [38, 4.8, 87, 42], j_saluda: [51, 6.4, 95, 42] };
+ const antes = id => $(id)?.previousElementSibling, luego = id => $(id)?.nextElementSibling, ZONAS = [
+  { titulo: [$('work').querySelector('h2'), 'after', .7, .95, 0, 56] },
+  { escenas: [luego('work'), 'after', .1, .9, 10, 60], musica: [$('onda'), 'after', .1, .9, 20, 60], canciones: [antes('commissions'), 'after', .1, .9, 10, 60] },
+  { pedido: [document.querySelector('.nota'), 'prepend', .2, .85, -36, 60] },
+  { arriba: [antes('about'), 'after', .1, .9, 10, 60], abajo: [luego('about'), 'after', .1, .9, 10, 60] },
+  { juego: [document.querySelector('.juego'), 'prepend', .68, .85, 0, 44], proyectos: [luego('projects'), 'after', .1, .9, 10, 60] },
+  { contacto: [$('contact').querySelector('h2'), 'after', .75, .95, 0, 56], final: [luego('contact'), 'after', .1, .9, 10, 60] },
+ ];
+ const baraja = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), una = l => l[Math.random() * l.length | 0];
+ const pon = ([junto, como, a, b, sube], pose, donde = a + Math.random() * (b - a)) => {
   const [cuadros, seg, an, al] = POSES[pose], l = document.createElement('div'), g = document.createElement('div');
   l.className = 'lugar' + (como === 'prepend' ? ' arriba' : ''); l.setAttribute('aria-hidden', 'true'); g.className = 'gata';
-  g.style.cssText = `left:${x * 100}%;bottom:${Math.max(0, sube)}px;width:${an * 2}px;height:${al * 2 + Math.min(0, sube)}px;--alto:${al * 2}px;background-image:url(gata/${pose}.png);background-position-x:${-an * 2 * (cuadros >> 1)}px`;
+  g.style.cssText = `left:clamp(${an}px,${donde * 100}%,100% - ${an}px);bottom:${Math.max(0, sube)}px;width:${an * 2}px;height:${al * 2 + Math.min(0, sube)}px;--alto:${al * 2}px;background-image:url(gata/${pose}.png);background-position-x:${-an * 2 * (cuadros >> 1)}px`;
   if (!QUIETO) g.animate({ backgroundPositionX: ['0px', -an * 2 * cuadros + 'px'] }, { duration: seg * 1000, iterations: Infinity, easing: `steps(${cuadros})` });
-  l.append(g); junto[como](l);
- }
+  if (/^r/.test(pose) && !/duerme|cola|estrella/.test(pose) && Math.random() < .5) g.style.scale = '-1 1';
+  l.append(g); junto[como](l); return g;
+ };
+ const hechas = new Set(), zonas = ZONAS.map(z => Object.entries(z).filter(([, l]) => l[0])).filter(z => z.length);
+ baraja(['r', 'r', 'c', 'c', 'j', una(['r', 'c', 'j'])]).slice(0, zonas.length).forEach((quien, i) => {
+  const [nombre, lugar] = una(zonas[i]), caben = Object.keys(POSES).filter(p => p[0] === quien && p.endsWith('_asoma') === (nombre === 'pedido') && POSES[p][3] <= lugar[5]);
+  const pose = una(caben.filter(p => !hechas.has(p.slice(2)))) || una(caben);
+  hechas.add(pose.slice(2)); pon(lugar, pose);
+ });
+ document.addEventListener('gatas', e => e.detail(ZONAS, POSES, pon));
 }
 
 const copia = async (texto, b, antes = b.textContent) => {
