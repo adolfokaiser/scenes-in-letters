@@ -149,7 +149,7 @@ a{color:inherit;text-underline-offset:.2em}
 #contact ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0}
 #contact li{border-top:1.5px solid #b7b4da55}
 #contact li>*{display:flex;align-items:center;gap:14px;min-height:62px;text-decoration:none}
-#redes li:only-child{grid-column:1/-1}#redes li:last-child{border-bottom:1.5px solid #b7b4da55}
+#redes li:only-child{grid-column:1/-1}#redes li:last-child,#redes li:nth-last-child(2):nth-child(odd){border-bottom:1.5px solid #b7b4da55}
 #contact .luego{margin:26px 0 6px;font-size:16px;color:#c9c6e6}
 #contact #luego{display:flex;flex-wrap:wrap;gap:0 24px;color:#c9c6e6}#contact #luego li{border:0}#contact #luego li>*{gap:9px;min-height:40px}#contact #luego h3{font-size:16px;font-weight:500}#contact #luego svg{width:20px;height:20px}
 #contact li svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -344,7 +344,7 @@ const CANCIONES = [
 ];
 const CONTACTO = { correo: 'scenesinletters@gmail.com', discord: '' };
 const LINKS = [
-  ['Instagram', '', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/>'],
+  ['Instagram', 'https://www.instagram.com/scenesinletters/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/>'],
   ['TikTok', '', '<path d="M14 3v11.5a4 4 0 1 1-4-4M14 3a5.5 5.5 0 0 0 5.5 5.5"/>'],
   ['YouTube', 'https://www.youtube.com/@latestarlightmusic', '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>'],
   ['X', '', '<path d="M4 4h3.6L20 20h-3.6zM19 4l-6.4 7M5 20l6.4-7"/>'],
