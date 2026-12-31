@@ -17,7 +17,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0920'/%3E%3Cpath d='M5 8l8 8-8 8' fill='none' stroke='%23f6e8c9' stroke-width='4'/%3E%3Cpath d='M17 7h9v18h-9z' fill='%23ff5f4c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap">
 <style>
 :root{--noche:#0a0920;--crema:#f6e8c9;--suave:#b7b4da;--coral:#ff5f4c}
 *{box-sizing:border-box;min-width:0}
@@ -51,6 +51,8 @@ a{color:inherit;text-underline-offset:.2em}
 .portada{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#17165a}
 .portada img,.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 60%}
 @media(max-aspect-ratio:4/3){.portada img,.portada video{object-position:42% 75%}}@media(min-aspect-ratio:11/5){.portada img,.portada video{object-position:45% 75%}}
+.portada picture{transition:opacity .5s}.portada.cerca picture{opacity:0}
+.portada canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
 .portada video{opacity:0;transition:opacity .6s}.portada video.va{opacity:1}
 .portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 18% 20%,#0b0a3ab3 25%,#0b0a3a00);pointer-events:none}
 .portada header{position:relative;z-index:1;width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;padding-top:clamp(84px,13vh,132px)}
@@ -91,7 +93,7 @@ a{color:inherit;text-underline-offset:.2em}
 .oferta:has(:checked){background:#141235;color:var(--crema)}.oferta:has(:checked) small,.oferta:has(:checked) b i{color:#c9c6e6}
 .oferta:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
 .nota{padding:clamp(18px,2.2vw,28px);border-radius:4px;background:#17155a;color:var(--crema)}
-.nota h3{font-size:22px}
+.nota{scroll-margin-top:48px}.nota h3{font-size:22px}
 .nota label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}
 .nota label span{margin-left:auto;color:#c9c6e6}
 .nota input[type=checkbox]{appearance:none;flex:none;margin:0;font:700 17px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;color:#c9c6e6;cursor:pointer;white-space:pre}.nota input[type=checkbox]::before{content:"[ ]"}.nota input[type=checkbox]:checked{color:#ff8d7c}.nota input[type=checkbox]:checked::before{content:"[x]"}
@@ -102,6 +104,7 @@ a{color:inherit;text-underline-offset:.2em}
 .nota .botones .boton{flex:1 1 auto;justify-content:center}
 .boton.liso{background:none;color:inherit;padding:0;text-decoration:underline;text-underline-offset:.25em}.boton.liso:hover{text-decoration-color:var(--coral);text-decoration-thickness:2px}
 .fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1.5px solid #14123544}
+@media(min-width:901px){.fila:has(#lugares[hidden])>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:subgrid}.fila:has(#lugares[hidden])>div>:not(h3){grid-column:-2;margin-top:0;justify-self:start}}
 .fila h3{font-size:26px;font-weight:650}.fila p{margin-top:10px;color:#4b4878}
 .fila ul{list-style:none;margin:0;padding:0}.fila li{display:flex;align-items:baseline;gap:12px;padding:9px 0;font-size:17px}
 .fila li+li{border-top:1.5px solid #14123522}
@@ -146,7 +149,9 @@ a{color:inherit;text-underline-offset:.2em}
 #contact ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0}
 #contact li{border-top:1.5px solid #b7b4da55}
 #contact li>*{display:flex;align-items:center;gap:14px;min-height:62px;text-decoration:none}
-#contact li small{margin-left:auto;font-size:15px;color:#c9c6e6}
+#redes li:only-child{grid-column:1/-1}#redes li:last-child{border-bottom:1.5px solid #b7b4da55}
+#contact .luego{margin:26px 0 6px;font-size:16px;color:#c9c6e6}
+#contact #luego{display:flex;flex-wrap:wrap;gap:0 24px;color:#c9c6e6}#contact #luego li{border:0}#contact #luego li>*{gap:9px;min-height:40px}#contact #luego h3{font-size:16px;font-weight:500}#contact #luego svg{width:20px;height:20px}
 #contact li svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #contact li h3{font-size:19px;font-weight:600}
 #contact li a:hover{background:var(--crema);color:#141235;box-shadow:-12px 0 var(--crema),12px 0 var(--crema)}
@@ -189,27 +194,27 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:900px){.disco,.juego,.pedido,.fila,#contact .ancho{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px) and (orientation:landscape){.portada img,.portada video{height:82%;object-position:85% 75%}}
 @media(max-width:600px){.juego{margin-top:92px}}@media(max-width:900px){.nota{margin-top:26px}}          @media(max-width:700px){
- #menu{gap:clamp(0px,1vw,8px)}#menu [href="#about"],#menu [href="#listen"]{display:none}#menu a{flex:none;padding:0 5px;font-size:clamp(14.5px,4.1vw,16px)}#menu a:first-child{margin-left:-6px}
+ #menu{gap:clamp(0px,1vw,8px)}#menu [href="#about"]{display:none}#menu a{flex:none;padding:0 clamp(3px,1.2vw,6px);font-size:clamp(14px,4.2vw,17px);font-stretch:75%}#menu a:first-child{margin-left:-6px}
  #commissions .cabeza,#projects .cabeza,#listen .cabeza{padding-inline:0}
  #onda{height:242px;margin-inline:calc(-1*max(5vw,16px));width:100vw}#suena{min-width:104px}
  .canales{grid-template-columns:minmax(0,1fr)}
  .oferta{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;padding:12px}.oferta img{width:84px;height:100%;min-height:84px;grid-row:1/4}
  .oferta b{grid-column:2;grid-row:3;display:flex;gap:10px;align-items:baseline;text-align:left}.oferta b i{display:inline}
- #contact ul{gap:0 18px}#contact li>*{gap:10px;min-height:58px}#contact li h3{font-size:17px}#contact li svg{width:22px;height:22px}#contact li small{font-size:14px}
+  #contact #luego{gap:0 20px}
  .mandos{flex-wrap:wrap}#quiero{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:420px){#contact li>*{gap:7px}#contact li h3{font-size:15px}#contact li small{font-size:13px}}
 </style>
 </head>
 <body>
 <nav id="menu" aria-label="Main"><a href="#top" aria-label="Scenes in letters, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8l8 8-8 8" fill="none" stroke="#f6e8c9" stroke-width="4"/><path d="M17 7h9v18h-9z" fill="#ff5f4c"/></svg><span>Scenes in letters</span></a><a href="#work">Work</a><a href="#listen">Listen</a><a href="#commissions">Commissions</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <div class="portada" id="top">
+ <script>if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('top').classList.add('cerca')</script>
  <picture><source srcset="escenas/ansky_celular.jpg" media="(max-width:700px),(max-aspect-ratio:4/3)" width="980" height="1020"><img src="escenas/ansky.jpg" width="1813" height="1020" fetchpriority="high" alt="A black hole inside a ring of bent light, at dusk over a sea of clouds, with two small cats in helmets lying on a peak"></picture>
  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
  <header>
   <h1>Small scenes made of letters</h1>
-  <p>Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.</p>
+  <p>Black holes, planets and galaxies, drawn by a physicist with nothing but text.</p>
   <div class="botones"><a class="boton" id="ver" href="#work" hidden>See the work</a><a class="boton hueco" href="#commissions">Commission one</a></div>
  </header>
  <div class="pista"><span>Ansky. Quiet for twenty years, it lit up in December 2019. <a href="https://arxiv.org/abs/2504.07169" target="_blank" rel="noopener">Read the paper</a></span></div>
@@ -239,7 +244,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
 <section class="banda" id="commissions"><div class="ancho">
  <h2>Commissions</h2>
  <div class="cabeza"><p id="abierto"></p><div class="filtros" id="moneda" role="group" aria-label="Currency"><button type="button" value="usd">USD</button><button type="button" value="mxn">MXN</button></div></div>
- <p class="borrador" id="borrador">Draft. Prices, days, spots and terms are not final.</p>
+ <p class="borrador" id="borrador">Draft. Prices, days and terms are not final.</p>
  <form class="pedido" id="pedido" onsubmit="return false">
   <fieldset id="ofertas" aria-label="What to make"></fieldset>
   <div class="nota">
@@ -253,7 +258,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
  </form>
  <div class="fila">
   <div><h3>In every order</h3><p>4K video and still image, ready to post. A sketch before the long work starts. Two rounds of changes. Yours to use at home, on stream and on your accounts.</p><button class="boton liso" type="button" id="verTerminos">Read the terms</button></div>
-  <div><h3>The line</h3><ul id="fila" style="margin-top:12px"></ul><p id="turno"></p></div>
+  <div id="lugares"><h3>The line</h3><ul id="fila" style="margin-top:12px"></ul></div>
  </div>
 </div></section>
 <pre class="orilla" aria-hidden="true" data-de="#f6e8c9" data-a="#030208"></pre>
@@ -262,7 +267,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
  <img src="escenas/saturno_cerca.jpg" width="2600" height="1090" loading="lazy" alt="Saturn and its rings up close, where every bit of light is a letter or a symbol">
  <div class="ancho">
   <h2>Up close, it is all text. Except the cats.</h2>
-  <p>The light in each scene is worked out from real physics. Then every piece of it becomes a letter, a number or a symbol.</p>
+  <p>I am a physicist, so the light in each scene is worked out from real physics. Then every piece of it becomes a letter, a number or a symbol.</p>
   <p>This is Saturn, a grid of 302 by 85 characters.</p>
  </div>
 </section>
@@ -279,7 +284,7 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
 <pre class="orilla" aria-hidden="true" data-de="#f6e8c9" data-a="#17155a"></pre>
 <section class="banda" id="contact"><div class="ancho">
  <div><h2>Contact</h2><p>For a commission, a collaboration or a question about a scene. English or Spanish.</p><div class="botones" id="escribe"></div></div>
- <ul id="redes"></ul>
+ <div><ul id="redes"></ul><p class="luego">Coming soon</p><ul id="luego"></ul></div>
 </div></section>
 <pre class="orilla" aria-hidden="true" data-de="#17155a" data-a="#0a0920"></pre>
 </main>
@@ -305,13 +310,13 @@ const $ = i => document.getElementById(i);
 const ESCENAS = [
  ['m82', 'Cigar Galaxy', 'Stars are born here ten times faster than at home.', 'A tilted blue and gold galaxy with red gas blowing out of its center', .45, 'galaxy', 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/'],
  ['ton618', 'TON 618', 'A black hole of 66 billion suns, or 40, depending on who weighs it.', 'A huge black hole wrapped in bent bands of light, with two small cats in helmets tied by a thread', .6, 'hole', 'https://arxiv.org/abs/2111.06409'],
- ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet stretching', .74, 'planet', 'https://science.nasa.gov/resource/sunset-in-mars-gale-crater/'],
+ ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets batting a ball of yarn', .43, 'planet', 'https://science.nasa.gov/saturn/facts/'],
  ['hoag', 'Hoag’s Object', 'Nobody knows for sure how this ring was made.', 'A golden ball of stars inside a wide blue ring', .42, 'galaxy', 'https://science.nasa.gov/image-article/apod-2002-september-9-hoags-object-a-strange-ring-galaxy/'],
  ['rbh1', 'RBH-1', 'A black hole kicked out of its galaxy. Maybe. Nobody is sure yet.', 'A runaway black hole behind a red and teal shock wave, seen from a comet where a cat plays', .57, 'hole', 'https://arxiv.org/abs/2512.04166'],
- ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets batting a ball of yarn', .43, 'planet', 'https://science.nasa.gov/saturn/facts/'],
+ ['jupiter', 'Jupiter', 'From Io. It outweighs all the other planets combined.', 'Jupiter over the erupting volcanoes of Io, with a cat in a helmet', .44, 'planet', 'https://science.nasa.gov/jupiter/'],
  ['choque', 'Two spirals', 'When galaxies collide, their stars almost never touch.', 'Two spiral galaxies pulling at each other above a rocky shore with a cat and a telescope', .63, 'galaxy', 'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/'],
  ['j0529', 'J0529-4351', 'A black hole whose light pushes harder than its gravity pulls.', 'A cat in a helmet falling through a blue and gold storm around a black hole', .46, 'hole', 'https://arxiv.org/abs/2509.13911'],
- ['jupiter', 'Jupiter', 'From Io. It outweighs all the other planets combined.', 'Jupiter over the erupting volcanoes of Io, with a cat in a helmet', .44, 'planet', 'https://science.nasa.gov/jupiter/'],
+ ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet stretching', .74, 'planet', 'https://science.nasa.gov/resource/sunset-in-mars-gale-crater/'],
 ];
 const TEMAS = { hole: ['Black hole', 'Black holes'], planet: ['Planet', 'Planets'], galaxy: ['Galaxy', 'Galaxies'] };
 const PESOS = 20;
@@ -364,7 +369,8 @@ $('filtros').addEventListener('click', e => {
  botones.forEach((o, i) => { o.hidden = b.dataset.tema && tema(i) !== b.dataset.tema; });
  const primera = alaVista()[0]; botones.forEach((o, i) => o.classList.toggle('ancha', i === primera));
 });
-$('redes').innerHTML = LINKS.map(([n, url, dibujo]) => { const q = url ? 'a' : 'div'; return `<li><${q}${url ? ` href="${url}" target="_blank" rel="noopener"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${dibujo}</svg><h3>${n}</h3>${url ? '' : '<small>Soon</small>'}</${q}></li>`; }).join('');
+const red = ([n, url, dibujo], q = url ? 'a' : 'span') => `<li><${q}${url ? ` href="${url}" target="_blank" rel="noopener"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${dibujo}</svg><h3>${n}</h3></${q}></li>`, faltan = LINKS.filter(l => !l[1]);
+$('redes').innerHTML = LINKS.filter(l => l[1]).map(l => red(l)).join(''); $('luego').innerHTML = faltan.map(l => red(l)).join(''); $('luego').previousElementSibling.hidden = !faltan.length;
 
 const boton = (texto, url, clase = '') => url ? `<a class="boton ${clase}" href="${url}" target="_blank" rel="noopener">${texto}</a>` : `<button class="boton ${clase}" type="button" disabled>${texto} soon</button>`;
 $('canales').innerHTML = CANALES.map(([img, n, que, url]) => `<article><img src="escenas/${img}.jpg" width="1240" height="698" loading="lazy" alt=""><h3>${n}</h3><p>${que}</p>${boton(url ? 'Watch on YouTube' : 'On YouTube', url)}</article>`).join('');
@@ -414,7 +420,7 @@ $('pantalla').insertAdjacentHTML('beforeend', JUEGO.trailer ? `<a href="${JUEGO.
  const alterna = () => son.paused ? toca() : son.pause(), salta = k => { pon(va + k); toca(); };
  $('canciones').innerHTML = CANCIONES.map(([, t, , s], i) => `<li><button type="button" data-i="${i}"><b aria-hidden="true"></b>${t}<span>${reloj(s)}</span></button></li>`).join('');
  $('canciones').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (+b.dataset.i === va && tocada) alterna(); else { pon(+b.dataset.i); toca(); } });
- $('tiendas').innerHTML = boton('Late Starlight on YouTube', CANALES[0][3], 'hueco') + boton('Spotify', MUSICA.spotify) + boton('Apple Music', MUSICA.apple);
+ $('tiendas').innerHTML = boton('Late Starlight on YouTube', CANALES[0][3], 'hueco') + (MUSICA.spotify || MUSICA.apple ? boton('Spotify', MUSICA.spotify) + boton('Apple Music', MUSICA.apple) : boton('Spotify and Apple Music', ''));
  $('suena').addEventListener('click', alterna); $('mini').addEventListener('click', alterna); onda.addEventListener('click', alterna);
  $('donde').addEventListener('input', e => { tocada = true; if (son.readyState) son.currentTime = +e.target.value; else { son.addEventListener('loadedmetadata', () => { son.currentTime = +e.target.value; }, { once: true }); son.preload = 'metadata'; son.load(); } });
  for (const e of ['play', 'pause']) son.addEventListener(e, () => { letrero(); hora(); requestAnimationFrame(cuadro); });
@@ -458,7 +464,7 @@ const copia = async (texto, b, antes = b.textContent) => {
  try { await navigator.clipboard.writeText(texto); } catch { const c = document.createElement('textarea'); c.value = texto; (b.closest('dialog') || document.body).append(c); c.select(); ok = document.execCommand('copy'); c.remove(); }
  b.textContent = ok ? 'Copied' : 'Not copied'; setTimeout(() => { b.textContent = antes; }, 1600);
 };
-$('escribe').innerHTML = (CONTACTO.correo ? `<a class="boton" href="mailto:${CONTACTO.correo}">Email me</a>` : '<button class="boton" type="button" disabled>Email soon</button>') + (CONTACTO.discord ? '<button class="boton hueco" type="button" id="discord">Copy my Discord</button>' : '<button class="boton hueco" type="button" disabled>Discord soon</button>');
+$('escribe').innerHTML = (CONTACTO.correo ? `<a class="boton" href="mailto:${CONTACTO.correo}">Email me</a>` : '') + (CONTACTO.discord ? '<button class="boton hueco" type="button" id="discord">Copy my Discord</button>' : '') || '<button class="boton" type="button" disabled>Email and Discord soon</button>';
 $('discord')?.addEventListener('click', e => copia(CONTACTO.discord, e.target));
 let mxn = /Mexico|Merida|Monterrey|Cancun|Tijuana|Chihuahua|Hermosillo|Mazatlan|Matamoros|Ojinaga|Juarez|Bahia_Banderas/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
 const dinero = (n, m = mxn) => m ? 'MX$' + (Math.round(n) * PESOS).toLocaleString('en-US') : 'US$' + Math.round(n), renglon = (a, b, clase = '') => `<div class="${clase}"><span>${a}</span><i aria-hidden="true">${'.'.repeat(90)}</i><span>${b}</span></div>`;
@@ -485,11 +491,12 @@ const suma = () => {
 };
 const carta = () => { const { o, x, total, dias, donde } = pedido(), idea = $('idea').value.trim(); return `Hi! I would like to order: ${o[1]}${donde ? `, in the ${donde} scene` : ''}.\n${x.length ? `With: ${x.map(e => e[1].toLowerCase()).join('; ')}.\n` : ''}${o[3] ? `The page says from ${dinero(total)} (${dinero(total, !mxn)}), in about ${dias} days.\n` : ''}${idea ? `\nWhat I have in mind: ${idea}\n` : ''}`; };
 $('pedido').addEventListener('input', suma); precios();
+$('ofertas').addEventListener('click', e => { const hoja = document.querySelector('.nota'); if (e.target.matches('input') && e.detail && hoja.getBoundingClientRect().top > $('ofertas').getBoundingClientRect().bottom - 1) hoja.scrollIntoView({ behavior: QUIETO ? 'auto' : 'smooth' }); });
 $('pide').addEventListener('click', e => copia(carta(), e.target));
 if (CONTACTO.correo) { $('manda').hidden = false; $('manda').addEventListener('click', e => { e.currentTarget.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Commission: ' + pedido().o[1])}&body=${encodeURIComponent(carta())}`; }); }
 
 $('fila').innerHTML = FILA.map(([q, a, cuando]) => `<li>${q}<code>${'█'.repeat(Math.round(a * 12))}<u>${'░'.repeat(12 - Math.round(a * 12))}</u></code><small>${cuando}</small></li>`).join('') + OFERTAS.map(o => { const van = FILA.filter(f => f[0] === o[1]).length; return `<li>${o[1]}<code aria-hidden="true">${'[x]'.repeat(van)}<u>${'[ ]'.repeat(Math.max(o[5] - van, 0))}</u></code><small>${o[5] - van > 0 ? o[5] - van + ' free' : 'full'}</small></li>`; }).join('');
-$('turno').textContent = FILA.length ? '' : 'Nobody is waiting yet. The first spot is yours.';
+$('lugares').hidden = !FILA.length;
 $('verTerminos').addEventListener('click', () => $('terminos').showModal()); $('cerrarT').addEventListener('click', () => $('terminos').close());
 document.querySelectorAll('.orilla').forEach(o => {
  const DENSO = [' ', ' ', '.', ':', ';', '|', 'T', 'J', 'g', 'Q', '8', '#', '@', 'M'], F = 9;
@@ -533,19 +540,95 @@ $('copia').addEventListener('click', e => copia(PAGINA + '#' + nombre(actual), e
 $('quiero').addEventListener('click', () => { sale(); $('pedido').elements.oferta.value = 'cat'; $('escena').value = ESCENAS[actual][1]; suma(); $('pedido').scrollIntoView(); });
 addEventListener('popstate', () => { const i = cual(); if (i >= 0) ver(i, true); else if ($('grande').open) sale(); });
 if (cual() >= 0) ver(cual(), true);
+const deCerca = async fijo => {
+ const caja = $('top'), foto = caja.querySelector('img'), lienzo = document.createElement('canvas'), TARDA = 3800, CELDA = [4, 8], SOBRA = 4;
+ const listo = () => caja.classList.remove('cerca');
+ if (fijo == null && !caja.classList.contains('cerca')) return;
+ try {
+  const espera = new Promise((_, no) => setTimeout(no, 3500, 'tarde')), trae = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+  const pie = matchMedia('(max-width:700px),(max-aspect-ratio:4/3)');
+  for (let k = 0; k < 20 && pie.matches !== foto.currentSrc.includes('celular'); k++) await new Promise(r => setTimeout(r, 50));
+  await Promise.race([foto.decode(), espera]);
+  const cual = foto.currentSrc, vertical = cual.includes('celular');
+  const [letras, celdas] = await Promise.race([Promise.all([trae('escenas/letras.png'), trae(cual.replace(/\.jpg.*/, '_letras.png'))]), espera]);
+  if (fijo == null && scrollY > innerHeight * .5) return;
+  const gl = lienzo.getContext('webgl2', { antialias: false, powerPreference: 'low-power' }); if (!gl) return;
+  const pone = (tipo, texto) => { const q = gl.createShader(tipo); gl.shaderSource(q, '#version 300 es\n' + texto); gl.compileShader(q); gl.attachShader(p, q); }, p = gl.createProgram();
+  pone(gl.VERTEX_SHADER, 'void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}');
+  pone(gl.FRAGMENT_SHADER, `precision highp float;precision highp int;
+   uniform sampler2D letras,celdas,foto;uniform vec2 tam,foco,sitio,marco;uniform float alto,dpr,escala,final,cerca,orilla;uniform vec4 textos[3];uniform ivec2 cuantas;out vec4 sale;
+   vec3 en(ivec2 n,int piso){n=clamp(n,ivec2(0),cuantas-1);return texelFetch(celdas,n+ivec2(0,cuantas.y*piso),0).rgb;}
+   void main(){
+    vec2 c=vec2(gl_FragCoord.x,alto-gl_FragCoord.y)/dpr,q=foco+(c-sitio)/escala;
+    vec3 lejos=texture(foto,q/tam,-.75).rgb;
+    vec2 z=(q+vec2(0.,${SOBRA}.))/vec2(${CELDA}.),d=fract(z),b=z-.5,w=fract(b);ivec2 n=ivec2(floor(z)),m=ivec2(floor(b));
+    vec3 fondo=mix(mix(en(m,2),en(m+ivec2(1,0),2),w.x),mix(en(m+ivec2(0,1),2),en(m+ivec2(1,1),2),w.x),w.y);
+    float i=floor(en(n,0).r*127.5+.25),paso=1./(escala*dpr);
+    vec2 uv=(vec2(mod(i,16.),floor(i/16.))+d)/vec2(16.,8.),g=paso/vec2(${CELDA}.)/vec2(16.,8.);
+    float hay=textureGrad(letras,uv,vec2(g.x,0.),vec2(0.,g.y)).r;vec3 letra=fondo*mix(mix(1.,.45,cerca),1.,hay)+en(n,1)*hay;
+    float peso=i>94.5?0.:smoothstep(7.,12.,4.*escala*dpr)*smoothstep(1.,1.6,escala/final);
+    if(i>94.5)lejos*=mix(1.,.45,cerca);vec3 r=mix(lejos,letra,peso);
+    float sombra=0.;for(int k=0;k<3;k++){vec2 e=max(max(textos[k].xy-c,c-textos[k].zw),0.);sombra=max(sombra,1.-smoothstep(0.,mix(150.,90.,orilla),length(e)));}
+    r=mix(r,vec3(.035,.03,.13),.84*sombra*smoothstep(1.,2.6,escala/final));
+    float u=(q.y-marco.x)/marco.y,a=u<0.||u>1.?0.:mix(1.,clamp(u/.09,0.,1.)*clamp((1.-u)/.14,0.,1.),orilla);
+    sale=vec4(r*a,a);}`);
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+  gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+  const U = k => gl.getUniformLocation(p, k);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  [['letras', letras, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR], ['celdas', celdas, gl.NEAREST, gl.NEAREST], ['foto', foto, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR]].forEach(([k, img, chico, grande], i) => {
+   gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+   for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, chico], [gl.TEXTURE_MAG_FILTER, grande], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+   if (chico !== gl.NEAREST) gl.generateMipmap(gl.TEXTURE_2D);
+   gl.uniform1i(U(k), i);
+  });
+  const TW = vertical ? 980 : 1812, TH = 1020, FOCO = vertical ? [462, 296] : [1002, 296];
+  gl.uniform2f(U('tam'), TW, TH); gl.uniform2f(U('foco'), ...FOCO); gl.uniform2i(U('cuantas'), celdas.naturalWidth, celdas.naturalHeight / 3);
+  const cuadro = x => {
+   const W = caja.clientWidth, H = caja.clientHeight, dpr = Math.min(devicePixelRatio, 3, 2800 / W), an = Math.round(W * dpr), al = Math.round(H * dpr);
+   if (lienzo.width !== an || lienzo.height !== al) { lienzo.width = an; lienzo.height = al; gl.viewport(0, 0, an, al); }
+   const e = getComputedStyle(foto), [px, py] = e.objectPosition.split(' ').map(v => parseFloat(v) / 100), t = caja.getBoundingClientRect(), f = foto.getBoundingClientRect(), k = Math.max(f.width / TW, f.height / TH);
+   const x0 = f.left - t.left + (f.width - TW * k) * px, y0 = f.top - t.top + (f.height - TH * k) * py, letra = Math.max(Math.min(Math.max(28, W / 36), 46), W / 60), s0 = Math.max(letra / (CELDA[0] * k), 1.01);
+   const v = x * x * x * (x * (6 * x - 15) + 10), s = Math.exp(Math.log(s0) * (1 - v)), va = (s - 1) / (s0 - 1), fin = [x0 + FOCO[0] * k, y0 + FOCO[1] * k], de = vertical ? [W * .5, H * .72] : [W * .66, H * .52];
+   gl.uniform1f(U('alto'), al); gl.uniform1f(U('dpr'), dpr); gl.uniform1f(U('escala'), k * s); gl.uniform1f(U('final'), k); gl.uniform1f(U('cerca'), Math.min(1, 1.3 * (1 - v)));
+   gl.uniform2f(U('sitio'), fin[0] + (de[0] - fin[0]) * va, fin[1] + (de[1] - fin[1]) * va); gl.uniform1f(U('orilla'), e.maskImage && e.maskImage !== 'none' || e.webkitMaskImage && e.webkitMaskImage !== 'none' ? 1 : 0);
+   gl.uniform2f(U('marco'), (f.top - t.top - y0) / k, f.height / k);
+   const r = q => { const b = caja.querySelector(q).getBoundingClientRect(); return [b.left - t.left, b.top - t.top, b.right - t.left, b.bottom - t.top]; }, h1 = r('header h1'), p1 = r('header p'), b1 = r('.botones'), pista = r('.pista span');
+   gl.uniform4fv(U('textos'), [0, -90, W, 8, h1[0], h1[1], Math.max(h1[2], p1[2]), b1[3] - 20, pista[0], pista[1] + 8, pista[2] - (vertical ? 0 : W * .4), pista[3]]);
+   gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  if (fijo != null) caja.querySelectorAll('canvas').forEach(l => l.remove());
+  caja.querySelector('video').after(lienzo);
+  if (fijo != null) { cuadro(fijo); listo(); return; }
+  await new Promise(ya => {
+   let desde = 0;
+   const anda = ms => {
+    desde ||= ms; const x = Math.min(1, (ms - desde) / TARDA);
+    if (foto.currentSrc !== cual || gl.isContextLost()) return ya();
+    cuadro(x); if (x === 0) caja.classList.add('cerca'); x < 1 ? requestAnimationFrame(anda) : ya();
+   };
+   requestAnimationFrame(anda);
+  });
+  listo(); await new Promise(ya => setTimeout(ya, 60)); lienzo.style.opacity = 0; await new Promise(ya => setTimeout(ya, 420)); lienzo.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext();
+ } catch {} finally { listo(); if (fijo == null) lienzo.remove(); }
+};
+document.addEventListener('cerca', e => e.detail(deCerca));
+
 const alto = () => $('menu').classList.toggle('baja', scrollY > 40); alto(); addEventListener('scroll', alto, { passive: true });
 if (!QUIETO) {
  const ve = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .15 });
  document.querySelectorAll('.portada video, .obras video, .pantalla video').forEach(v => {
   v.addEventListener('playing', () => v.classList.add('va'));
-  ve.observe(v);
+  if (!v.closest('.portada')) ve.observe(v);
  });
  const v = document.querySelector('.portada video'), dePie = matchMedia('(max-width:700px),(max-aspect-ratio:4/3)');
+ let lista = false;
  const escoge = () => {
   const cual = `escenas/ansky${dePie.matches ? '_celular' : ''}.mp4`; if (v.getAttribute('src') === cual) return;
-  v.classList.remove('va'); v.src = cual; ve.unobserve(v); ve.observe(v);
+  v.classList.remove('va'); v.src = cual; ve.unobserve(v); if (lista) ve.observe(v);
  };
- dePie.addEventListener('change', escoge); addEventListener('resize', escoge); v.addEventListener('playing', escoge); escoge();
+ dePie.addEventListener('change', escoge); addEventListener('resize', escoge); v.addEventListener('playing', escoge); v.preload = 'auto'; escoge();
+ deCerca().then(() => { lista = true; ve.observe(v); });
 }
 $('cerrar').addEventListener('click', sale);
 $('grande').addEventListener('close', () => { if (!$('grande').open) sale(); });
