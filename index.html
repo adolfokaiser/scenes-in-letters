@@ -53,7 +53,9 @@ a{color:inherit;text-underline-offset:.2em}
 .obras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;margin-top:36px}
 .obras button{align-self:start;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .obras button:first-child{grid-column:1/-1}
-.obras img{display:block;width:100%;height:auto;background:#05040f;border-radius:3px}
+.obras figure{position:relative;margin:0;overflow:hidden;border-radius:3px;background:#05040f}
+.obras img,.obras video{display:block;width:100%;height:auto}
+.obras video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .4s}.obras video.va{opacity:1}
 .obras h3{margin-top:16px;font-size:19px}.obras small{display:block;text-wrap:pretty;margin-top:3px;font-size:16px;color:var(--suave)}
 .obras button:hover h3{color:#ff8d7c}
 footer.banda{border-top:1.5px solid #b7b4da33;padding-block:clamp(28px,3.4vw,48px)}
@@ -64,8 +66,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
 dialog::backdrop{background:none}
 dialog>div{display:flex;justify-content:space-between;align-items:center;gap:16px}
 #dentro{min-height:0;overflow:auto hidden}
-dialog img{display:block;width:100%;height:100%;object-fit:contain}
-@media(max-aspect-ratio:1/1){dialog{padding-inline:0}dialog>div:first-child{padding-inline:16px}dialog img{width:auto;max-width:none}}
+dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-aspect-ratio:1/1){dialog{padding-inline:0}dialog>div:first-child{padding-inline:16px}dialog img,dialog video{width:auto;max-width:none}}
 
 @media(max-width:700px){
  .portada{min-height:600px;background:linear-gradient(#0a0920,#1b1a62 44%,#1b1a62 60%,var(--noche) 60%)}
@@ -77,7 +79,7 @@ dialog img{display:block;width:100%;height:100%;object-fit:contain}
  .boton{padding:0 16px}
  #work{padding-inline:0}#work h2,#work h2+p,.obras h3,.obras small{padding-inline:max(5vw,16px)}
  .obras{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:28px}
- .obras img{border-radius:0}
+ .obras figure{border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -112,35 +114,42 @@ const $ = i => document.getElementById(i);
 const ESCENAS = [
  ['m82', 'Cigar Galaxy', 'Stars are born here ten times faster than at home.', 'A tilted blue and gold galaxy with red gas blowing out of its center', .45],
  ['ton618', 'TON 618', 'A black hole of 66 billion suns, or 40, depending on who weighs it.', 'A huge black hole wrapped in bent bands of light, with two small cats in helmets tied by a thread', .6],
- ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet', .66],
+ ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet stretching', .74],
  ['hoag', 'Hoag’s Object', 'Nobody knows for sure how this ring was made.', 'A golden ball of stars inside a wide blue ring', .42],
  ['rbh1', 'RBH-1', 'A black hole kicked out of its galaxy. Maybe. Nobody is sure yet.', 'A runaway black hole behind a red and teal shock wave, seen from a comet where a cat plays', .57],
- ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets watching', .51],
+ ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets batting a ball of yarn', .43],
  ['choque', 'Two spirals', 'When galaxies collide, their stars almost never touch.', 'Two spiral galaxies pulling at each other above a rocky shore with a cat and a telescope', .63],
  ['j0529', 'J0529-4351', 'A black hole whose light pushes harder than its gravity pulls.', 'A cat in a helmet falling through a blue and gold storm around a black hole', .46],
  ['jupiter', 'Jupiter', 'From Io. It outweighs all the other planets combined.', 'Jupiter over the erupting volcanoes of Io, with a cat in a helmet', .44],
 ];
-const pieza = ([n, t, s, alt], i) => `<button type="button" data-i="${i}"><img src="escenas/${n}_chica.jpg"${i ? '' : ` srcset="escenas/${n}_chica.jpg 1240w, escenas/${n}.jpg 1813w" sizes="min(1240px, 100vw)"`} width="1813" height="1020" loading="lazy" alt="${alt}"><h3>${t}</h3><small>${s}</small></button>`;
+const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches, CELULAR = matchMedia('(max-width: 700px)').matches;
+const pieza = ([n, t, s, alt], i) => `<button type="button" data-i="${i}"><figure><img src="escenas/${n}_chica.jpg"${i ? '' : ` srcset="escenas/${n}_chica.jpg 1240w, escenas/${n}.jpg 1813w" sizes="min(1240px, 100vw)"`} width="1813" height="1020" loading="lazy" alt="${alt}">${QUIETO ? '' : `<video src="escenas/${n}${i || CELULAR ? '_chica' : ''}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`}</figure><h3>${t}</h3><small>${s}</small></button>`;
 $('escenas').innerHTML = ESCENAS.map(pieza).join('');
 $('work').hidden = $('ver').hidden = !ESCENAS.length;
 
-const abre = (titulo, nodo) => { $('titulo').textContent = titulo; $('dentro').replaceChildren(nodo); $('grande').showModal(); };
+const vacia = () => { const v = $('dentro').querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } $('dentro').replaceChildren(); };
+const abre = (titulo, nodo) => { vacia(); $('titulo').textContent = titulo; $('dentro').append(nodo); $('grande').showModal(); };
 $('escenas').addEventListener('click', e => {
  const b = e.target.closest('button'); if (!b) return;
- const [n, t, , alt, donde] = ESCENAS[b.dataset.i], img = new Image(1813, 1020), d = $('dentro');
- img.src = `escenas/${n}.jpg`; img.alt = alt;
- img.style.background = `url(escenas/${n}_chica.jpg) center/contain no-repeat`;
- abre(t, img);
+ const [n, t, , alt, donde] = ESCENAS[b.dataset.i], d = $('dentro'), v = document.createElement(QUIETO ? 'img' : 'video');
+ v.width = 1812; v.height = 1020;
+ if (!QUIETO) { Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, poster: `escenas/${n}.jpg` }); v.setAttribute('aria-label', alt); v.setAttribute('role', 'img'); }
+ else v.alt = alt;
+ v.src = `escenas/${n}.${QUIETO ? 'jpg' : 'mp4'}`;
+ v.style.background = `url(escenas/${n}_chica.jpg) center/contain no-repeat`;
+ abre(t, v);
+ if (!QUIETO) v.play().catch(() => {});
  d.scrollLeft = d.scrollWidth * donde - d.clientWidth / 2;
 });
-{
- const v = document.querySelector('.portada video');
- v.addEventListener('playing', () => v.classList.add('va'), { once: true });
- if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+if (!QUIETO) {
+ const ve = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .15 });
+ document.querySelectorAll('.portada video, .obras video').forEach(v => {
+  v.addEventListener('playing', () => v.classList.add('va'), { once: true });
+  ve.observe(v);
+ });
 }
 $('cerrar').addEventListener('click', () => $('grande').close());
-$('grande').addEventListener('close', () => $('dentro').replaceChildren());
+$('grande').addEventListener('close', () => { if (!$('grande').open) vacia(); });
 
 }
 </script>
