@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenes in letters</title>
+<meta name="description" content="Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.">
+<meta name="theme-color" content="#0a0920">
+<link rel="canonical" href="https://adolfokaiser.github.io/scenes-in-letters/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adolfokaiser.github.io/scenes-in-letters/">
+<meta property="og:title" content="Small scenes made of letters">
+<meta property="og:description" content="Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.">
+<meta property="og:image" content="https://adolfokaiser.github.io/scenes-in-letters/escenas/ansky.jpg">
+<meta property="og:image:width" content="1812">
+<meta property="og:image:height" content="1020">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0920'/%3E%3Cpath d='M5 8l8 8-8 8' fill='none' stroke='%23f6e8c9' stroke-width='4'/%3E%3Cpath d='M17 7h9v18h-9z' fill='%23ff5f4c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap">
+<style>
+:root{--noche:#0a0920;--crema:#f6e8c9;--suave:#b7b4da;--coral:#ff5f4c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{color-scheme:dark;margin:0;background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Martian Mono","Cascadia Mono",Consolas,monospace;font-stretch:75%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,56px);font-weight:700;letter-spacing:-.04em;max-width:14ch}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:650;letter-spacing:-.035em}
+h3{font-size:16px;font-weight:550;line-height:1.3;letter-spacing:-.01em}
+p{margin:0;max-width:60ch}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.banda{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.ancho{max-width:1240px;margin-inline:auto}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:0;border-radius:3px;background:var(--crema);color:#141235;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.boton:hover{background:#fff}
+.boton.hueco{background:#17155acc;color:var(--crema);box-shadow:inset 0 0 0 1.5px #b7b4da88}
+.boton.hueco:hover{background:#25227a}
+
+.portada{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#17165a}
+.portada img,.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.portada video{opacity:0;transition:opacity .6s}.portada video.va{opacity:1}
+.portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 18% 20%,#0b0a3ab3 25%,#0b0a3a00);pointer-events:none}
+.portada header{position:relative;z-index:1;width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;padding-top:clamp(40px,9vh,100px)}
+.portada p{max-width:37ch;margin:16px 0 22px;font-size:18px;color:#ece9f4}
+.portada h1,.portada p{text-shadow:0 0 14px #0b0a3a,0 0 5px #0b0a3a}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.pista{position:absolute;z-index:1;inset:auto 0 18px;width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+.pista span{display:block;text-wrap:balance;color:#ece9f4;font-size:15px;font-weight:500;line-height:1.4;text-shadow:0 0 6px #12060f,0 0 6px #12060f,0 0 14px #12060f}
+
+#work h2+p{margin-top:12px;color:var(--suave)}
+.obras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;margin-top:36px}
+.obras button{align-self:start;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.obras button:first-child{grid-column:1/-1}
+.obras img{display:block;width:100%;height:auto;background:#05040f;border-radius:3px}
+.obras h3{margin-top:16px;font-size:19px}.obras small{display:block;text-wrap:pretty;margin-top:3px;font-size:16px;color:var(--suave)}
+.obras button:hover h3{color:#ff8d7c}
+footer.banda{border-top:1.5px solid #b7b4da33;padding-block:clamp(28px,3.4vw,48px)}
+footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:16px;border:0;background:#05040f;color:var(--crema)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+dialog::backdrop{background:none}
+dialog>div{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#dentro{min-height:0;overflow:auto hidden}
+dialog img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-aspect-ratio:1/1){dialog{padding-inline:0}dialog>div:first-child{padding-inline:16px}dialog img{width:auto;max-width:none}}
+
+@media(max-width:700px){
+ .portada{min-height:600px;background:linear-gradient(#0a0920,#1b1a62 44%,#1b1a62 60%,var(--noche) 60%)}
+ .portada img,.portada video{inset:auto 0 60px;height:min(124vw,64%);object-position:57% 50%;-webkit-mask-image:linear-gradient(#0000,#000 9% 86%,#0000);mask-image:linear-gradient(#0000,#000 9% 86%,#0000)}
+ .portada video{object-position:39% 50%}
+ .portada::after{content:none}
+ .portada p{margin:12px 0 16px;font-size:16px}
+ .portada header{padding-top:clamp(28px,6vh,60px)}
+ .boton{padding:0 16px}
+ #work{padding-inline:0}#work h2,#work h2+p,.obras h3,.obras small{padding-inline:max(5vw,16px)}
+ .obras{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:28px}
+ .obras img{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="portada" id="top">
+ <img src="escenas/ansky.jpg" width="1813" height="1020" fetchpriority="high" alt="A black hole inside a ring of bent light, at dusk over a sea of clouds, with two small cats in helmets lying on a peak">
+ <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="escenas/ansky_celular.mp4" media="(max-width:700px)"><source src="escenas/ansky.mp4"></video>
+ <header>
+  <h1>Small scenes made of letters</h1>
+  <p>Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.</p>
+  <div class="botones"><a class="boton" id="ver" href="#work" hidden>See the work</a></div>
+ </header>
+ <div class="pista"><span>Ansky. Quiet for twenty years, it lit up in December 2019.</span></div>
+</div>
+
+<main>
+<section class="banda" id="work" hidden><div class="ancho">
+ <h2>Work</h2>
+ <p>Open a scene to see its letters.</p>
+ <div class="obras" id="escenas"></div>
+</div></section>
+</main>
+
+<footer class="banda"><div class="ancho"><p>New scenes go up here when they are ready.</p><a class="boton hueco" href="#top">Back to top</a></div></footer>
+
+<dialog id="grande"><div><h3 id="titulo"></h3><button class="boton" id="cerrar" type="button">Close</button></div><div id="dentro" style="display:block"></div></dialog>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const ESCENAS = [
+ ['m82', 'Cigar Galaxy', 'Stars are born here ten times faster than at home.', 'A tilted blue and gold galaxy with red gas blowing out of its center', .45],
+ ['ton618', 'TON 618', 'A black hole of 66 billion suns, or 40, depending on who weighs it.', 'A huge black hole wrapped in bent bands of light, with two small cats in helmets tied by a thread', .6],
+ ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet', .66],
+ ['hoag', 'Hoag’s Object', 'Nobody knows for sure how this ring was made.', 'A golden ball of stars inside a wide blue ring', .42],
+ ['rbh1', 'RBH-1', 'A black hole kicked out of its galaxy. Maybe. Nobody is sure yet.', 'A runaway black hole behind a red and teal shock wave, seen from a comet where a cat plays', .57],
+ ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets watching', .51],
+ ['choque', 'Two spirals', 'When galaxies collide, their stars almost never touch.', 'Two spiral galaxies pulling at each other above a rocky shore with a cat and a telescope', .63],
+ ['j0529', 'J0529-4351', 'A black hole whose light pushes harder than its gravity pulls.', 'A cat in a helmet falling through a blue and gold storm around a black hole', .46],
+ ['jupiter', 'Jupiter', 'From Io. It outweighs all the other planets combined.', 'Jupiter over the erupting volcanoes of Io, with a cat in a helmet', .44],
+];
+const pieza = ([n, t, s, alt], i) => `<button type="button" data-i="${i}"><img src="escenas/${n}_chica.jpg"${i ? '' : ` srcset="escenas/${n}_chica.jpg 1240w, escenas/${n}.jpg 1813w" sizes="min(1240px, 100vw)"`} width="1813" height="1020" loading="lazy" alt="${alt}"><h3>${t}</h3><small>${s}</small></button>`;
+$('escenas').innerHTML = ESCENAS.map(pieza).join('');
+$('work').hidden = $('ver').hidden = !ESCENAS.length;
+
+const abre = (titulo, nodo) => { $('titulo').textContent = titulo; $('dentro').replaceChildren(nodo); $('grande').showModal(); };
+$('escenas').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ const [n, t, , alt, donde] = ESCENAS[b.dataset.i], img = new Image(1813, 1020), d = $('dentro');
+ img.src = `escenas/${n}.jpg`; img.alt = alt;
+ img.style.background = `url(escenas/${n}_chica.jpg) center/contain no-repeat`;
+ abre(t, img);
+ d.scrollLeft = d.scrollWidth * donde - d.clientWidth / 2;
+});
+{
+ const v = document.querySelector('.portada video');
+ v.addEventListener('playing', () => v.classList.add('va'), { once: true });
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+}
+$('cerrar').addEventListener('click', () => $('grande').close());
+$('grande').addEventListener('close', () => $('dentro').replaceChildren());
+
+}
+</script>
+</body>
+</html>
