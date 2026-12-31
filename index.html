@@ -22,7 +22,7 @@
 :root{--noche:#0a0920;--crema:#f6e8c9;--suave:#b7b4da;--coral:#ff5f4c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{color-scheme:dark;margin:0;background:var(--noche);color:var(--crema);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Martian Mono","Cascadia Mono",Consolas,monospace;font-stretch:75%;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,4.3vw,56px);font-weight:700;letter-spacing:-.04em;max-width:14ch}
@@ -38,36 +38,137 @@ a{color:inherit;text-underline-offset:.2em}
 .boton.hueco{background:#17155acc;color:var(--crema);box-shadow:inset 0 0 0 1.5px #b7b4da88}
 .boton.hueco:hover{background:#25227a}
 
+.boton:disabled,.boton.hueco:disabled{background:#ffffff12;color:inherit;box-shadow:none;cursor:default}
+#menu{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(4px,1.6vw,20px);padding:6px max(5vw,16px);transition:background .25s}
+#menu.baja{background:var(--noche)}
+@media(min-width:1378px){#menu{padding-inline:calc(50vw - 620px)}}
+#menu a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;font-weight:600;text-decoration:none;text-shadow:0 0 10px #0b0a3a}
+#menu a:first-child{margin-right:auto;margin-left:-8px;font:600 15px/1 "Martian Mono",Consolas,monospace;font-stretch:75%}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:.4em}
+#menu a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:.4em}
+#menu svg{width:26px;height:26px}
+
 .portada{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#17165a}
 .portada img,.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .portada video{opacity:0;transition:opacity .6s}.portada video.va{opacity:1}
 .portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 18% 20%,#0b0a3ab3 25%,#0b0a3a00);pointer-events:none}
-.portada header{position:relative;z-index:1;width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;padding-top:clamp(40px,9vh,100px)}
+.portada header{position:relative;z-index:1;width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;padding-top:clamp(84px,13vh,132px)}
 .portada p{max-width:37ch;margin:16px 0 22px;font-size:18px;color:#ece9f4}
 .portada h1,.portada p{text-shadow:0 0 14px #0b0a3a,0 0 5px #0b0a3a}
 .botones{display:flex;flex-wrap:wrap;gap:12px}
 .pista{position:absolute;z-index:1;inset:auto 0 18px;width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
 .pista span{display:block;text-wrap:balance;color:#ece9f4;font-size:15px;font-weight:500;line-height:1.4;text-shadow:0 0 6px #12060f,0 0 6px #12060f,0 0 14px #12060f}
+.pista a{display:inline-block;padding-block:4px}
 
-#work h2+p{margin-top:12px;color:var(--suave)}
+.cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 32px}
+.cabeza p{margin-top:12px;color:var(--suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:#1b1a4a;color:var(--crema);font:600 15px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.filtros button:hover{background:#2a2870}.filtros [aria-pressed=true]{background:var(--crema);color:#141235}
+.filtros b{margin-left:6px;font-weight:500;opacity:.7}
 .obras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;margin-top:36px}
 .obras button{align-self:start;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.obras button:first-child{grid-column:1/-1}
+.obras .ancha{grid-column:1/-1}
 .obras figure{position:relative;margin:0;overflow:hidden;border-radius:3px;background:#05040f}
 .obras img,.obras video{display:block;width:100%;height:auto}
 .obras video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .4s}.obras video.va{opacity:1}
-.obras h3{margin-top:16px;font-size:19px}.obras small{display:block;text-wrap:pretty;margin-top:3px;font-size:16px;color:var(--suave)}
+.obras h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;font-size:19px}.obras h3 span{flex:none;color:var(--suave);font:500 15px/1.3 "Instrument Sans",system-ui,sans-serif;letter-spacing:0}.obras small{display:block;text-wrap:pretty;margin-top:3px;font-size:16px;color:var(--suave)}
 .obras button:hover h3{color:#ff8d7c}
-footer.banda{border-top:1.5px solid #b7b4da33;padding-block:clamp(28px,3.4vw,48px)}
+.orilla{margin:0;overflow:hidden;font:700 13px/12px "Martian Mono",Consolas,monospace;font-stretch:75%;white-space:pre;user-select:none;pointer-events:none}
+#commissions{background:var(--crema);color:#141235}
+#commissions .cabeza p{color:#4b4878}
+#moneda button{background:#ecdcb6;color:#141235}#moneda button:hover{background:#e0cd9f}#moneda [aria-pressed=true]{background:#141235;color:var(--crema)}
+.borrador{display:inline-block;margin-top:20px;padding:8px 12px;border-radius:3px;background:#ffd3c4;color:#5a1409;font-weight:600;font-size:15px}
+.pedido{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-top:36px}
+.pedido fieldset{display:grid;align-content:space-between;gap:6px;margin:0;padding:0;border:0}
+.oferta{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px;border-radius:4px;cursor:pointer}
+.oferta img{grid-row:1/3;width:132px;height:88px;object-fit:cover;border-radius:3px}
+.oferta input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.oferta h3{align-self:end;font-size:20px}.oferta small{align-self:start;font-size:16px;line-height:1.4;color:#4b4878}
+.oferta b{grid-column:3;grid-row:1/3;text-align:right;font:650 17px/1.35 "Martian Mono",Consolas,monospace;font-stretch:75%}.oferta b i{display:block;font:500 15px/1.35 "Instrument Sans",system-ui,sans-serif;color:#4b4878}
+.oferta:hover{background:#ecdcb6}
+.oferta:has(:checked){background:#141235;color:var(--crema)}.oferta:has(:checked) small,.oferta:has(:checked) b i{color:#c9c6e6}
+.oferta:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.nota{padding:clamp(18px,2.2vw,28px);border-radius:4px;background:#17155a;color:var(--crema)}
+.nota h3{font-size:22px}
+.nota label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}
+.nota label span{margin-left:auto;color:#c9c6e6}
+.nota input[type=checkbox]{appearance:none;flex:none;margin:0;font:700 17px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;color:#c9c6e6;cursor:pointer;white-space:pre}.nota input[type=checkbox]::before{content:"[ ]"}.nota input[type=checkbox]:checked{color:#ff8d7c}.nota input[type=checkbox]:checked::before{content:"[x]"}
+.nota .campo{display:block;margin-top:14px}.nota .campo select,.nota .campo textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:0;border-radius:3px;background:#0d0b3a;color:var(--crema);font:16px/1.4 "Instrument Sans",system-ui,sans-serif;resize:vertical}
+#suma{margin:18px 0;padding:14px 0;border-block:1.5px solid #b7b4da55;font:500 15px/1.75 "Martian Mono",Consolas,monospace;font-stretch:75%}
+#suma div{display:flex;gap:8px;white-space:nowrap}#suma i{flex:1;overflow:hidden;font-style:normal;color:#8f8cc4}#suma span:first-child{overflow:hidden;text-overflow:ellipsis}
+#suma .total{font-weight:750;font-size:20px}
+.nota .botones .boton{flex:1 1 auto;justify-content:center}
+.boton.liso{background:none;color:inherit;padding:0;text-decoration:underline;text-underline-offset:.25em}.boton.liso:hover{text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1.5px solid #14123544}
+.fila h3{font-size:26px;font-weight:650}.fila p{margin-top:10px;color:#4b4878}
+.fila ul{list-style:none;margin:0;padding:0}.fila li{display:flex;align-items:baseline;gap:12px;padding:9px 0;font-size:17px}
+.fila li+li{border-top:1.5px solid #14123522}
+.fila li code{margin-left:auto;font:650 16px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;white-space:pre}.fila li code u{text-decoration:none;opacity:.32}
+.fila li small{width:5.5em;text-align:right;font-size:15px;color:#4b4878}
+
+#about{position:relative;display:grid;align-items:end;min-height:min(92svh,860px);overflow:hidden;background:#030208}
+#about img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+#about::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#030208 12%,#030208e6 32%,#03020800 62%)}
+#about .ancho{position:relative;z-index:1;width:100%}
+#about h2{max-width:13ch}#about p{max-width:36ch;margin-top:18px;font-size:18px;color:#ece9f4}#about p+p{font-size:16px;color:var(--suave)}
+#listen{background:#17155a;padding-bottom:clamp(48px,6vw,88px)}
+#onda{display:block;width:100%;height:330px;margin:28px 0 20px;cursor:pointer}
+.disco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,5vw,72px);align-items:start}
+@media(min-width:901px){#canciones{grid-column:2;grid-row:1/3}}
+#suena{flex:none;white-space:nowrap;min-width:116px;min-height:56px;justify-content:center;font:650 17px/1 "Martian Mono",Consolas,monospace;font-stretch:75%}
+.ahora{display:flex;align-items:center;gap:18px}.ahora h3{font-size:clamp(21px,2.2vw,27px);font-weight:650}.ahora small{display:block;margin-top:4px;font-size:16px;color:#dcdaf0}
+.avance{display:flex;align-items:center;gap:14px;margin-top:14px}.avance code{flex:none;font:600 15px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;color:#dcdaf0}
+.avance input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--coral);cursor:pointer}
+#canciones{list-style:none;margin:0;padding:0}#canciones li{border-top:1.5px solid #b7b4da55}#canciones li:last-child{border-bottom:1.5px solid #b7b4da55}
+#canciones button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:0;border:0;background:none;color:inherit;font:600 17px/1.3 "Instrument Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+#canciones button b{flex:none;font:650 16px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;white-space:pre;color:#8f8bd6}#canciones [aria-current] b{color:var(--tono)}
+#canciones button span{margin-left:auto;font:500 15px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;color:#c9c6e6}#canciones button:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.3em}
+#listen .hecha{margin-top:14px;font-size:15px;color:#c9c6e6}
+#mini{position:fixed;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:16px;max-width:calc(100vw - 32px);min-height:48px;padding:0 16px;border:0;border-radius:3px;background:#05040fee;box-shadow:inset 0 0 0 1.5px #b7b4da88;color:var(--crema);font:650 14px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#projects{background:var(--crema);color:#141235}
+#projects .cabeza p{color:#4b4878}
+#projects .botones .boton,.canales .boton{background:#141235;color:var(--crema)}#projects .boton:hover{background:#25227a}#projects .boton:disabled{background:#ecdcb6;color:#4b4878}
+.juego{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.pantalla{position:relative;overflow:hidden;border-radius:4px;background:#05040f}
+.pantalla video,.pantalla img{display:block;width:100%;height:auto;aspect-ratio:1080/700;object-fit:cover}
+.pantalla :is(a,span){position:absolute;left:12px;bottom:12px;padding:12px 14px;border-radius:3px;background:#05040fe6;color:var(--crema);text-decoration:none;font:650 16px/1 "Martian Mono",Consolas,monospace;font-stretch:75%;white-space:nowrap}
+.juego h3,.canales h3{font-size:clamp(24px,2.6vw,32px);font-weight:650}
+.juego p{margin:12px 0 22px;font-size:18px;color:#4b4878}
+.canales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) 24px;margin-top:clamp(44px,5vw,72px)}
+.canales img{display:block;width:100%;height:auto;border-radius:4px}
+.canales h3{margin-top:18px}.canales p{margin:8px 0 16px;color:#4b4878}
+.pantalla a{padding:16px 18px;background:var(--crema);color:#141235}.pantalla a:hover{background:#fff}
+#contact{background:#17155a}
+#contact .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+#contact p{margin:16px 0 24px;max-width:36ch;font-size:18px;color:#dcdaf0}
+#contact ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0}
+#contact li{border-top:1.5px solid #b7b4da55}
+#contact li>*{display:flex;align-items:center;gap:14px;min-height:62px;text-decoration:none}
+#contact li small{margin-left:auto;font-size:15px;color:#c9c6e6}
+#contact li svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#contact li h3{font-size:19px;font-weight:600}
+#contact li a:hover{background:var(--crema);color:#141235;box-shadow:-12px 0 var(--crema),12px 0 var(--crema)}
+#terminos{padding:0;background:var(--crema);color:#141235;overflow:auto}
+#terminos[open]{display:block}
+#terminos>div{position:sticky;top:0;z-index:1;padding:10px max(5vw,16px);background:var(--crema);border-bottom:1.5px solid #14123533}
+#terminos .boton{background:#141235;color:var(--crema)}
+#terminos section{columns:2 340px;column-gap:56px;max-width:1100px;margin:28px auto 56px;padding-inline:max(5vw,16px)}
+#terminos article{break-inside:avoid;padding-bottom:26px}#terminos h4{margin:0 0 6px;font:650 18px/1.3 "Martian Mono",Consolas,monospace;font-stretch:75%}
+.lugar{position:relative;z-index:2;height:0;pointer-events:none}.lugar.arriba{position:absolute;inset:0 0 auto}.nota,.juego{position:relative}.juego .lugar{grid-area:1/1/2/2}
+.gata{position:absolute;translate:-50% 0;background:0 0/auto var(--alto) no-repeat;image-rendering:pixelated}
+footer.banda{padding-block:clamp(28px,3.4vw,48px)}
 footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
 
 dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:16px;border:0;background:#05040f;color:var(--crema)}
-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
 dialog::backdrop{background:none}
 dialog>div{display:flex;justify-content:space-between;align-items:center;gap:16px}
 #dentro{min-height:0;overflow:auto hidden}
+#titulo{font-size:19px}#linea{color:#d3d1ec}
+.mandos{display:flex;gap:8px;flex:none}.mandos svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
-@media(max-aspect-ratio:1/1){dialog{padding-inline:0}dialog>div:first-child{padding-inline:16px}dialog img,dialog video{width:auto;max-width:none}}
+@media(max-aspect-ratio:1/1){dialog{padding-inline:0}dialog>div:not(#dentro){padding-inline:16px}dialog img,dialog video{width:auto;max-width:none}}
 
 @media(max-width:700px){
  .portada{min-height:600px;background:linear-gradient(#0a0920,#1b1a62 44%,#1b1a62 60%,var(--noche) 60%)}
@@ -75,81 +176,361 @@ dialog img,dialog video{display:block;width:100%;height:100%;object-fit:contain}
  .portada video{object-position:39% 50%}
  .portada::after{content:none}
  .portada p{margin:12px 0 16px;font-size:16px}
- .portada header{padding-top:clamp(28px,6vh,60px)}
+ .portada header{padding-top:clamp(68px,10vh,92px)}
  .boton{padding:0 16px}
- #work{padding-inline:0}#work h2,#work h2+p,.obras h3,.obras small{padding-inline:max(5vw,16px)}
+ #menu a:first-child span{display:none}
+ #work{padding-inline:0}.cabeza,.obras h3,.obras small{padding-inline:max(5vw,16px)}
+ .filtros button{padding:0 12px}.filtros b{display:none}
+ #about{min-height:0;padding-top:min(104vw,460px)}#about img{height:min(120vw,540px);object-position:26% 50%}#about::after{background:linear-gradient(#03020800 min(60vw,270px),#030208 min(112vw,500px))}
+ dialog>div:last-child{flex-wrap:wrap;gap:10px}.mandos{width:100%}.mandos .largo{flex:1 1 auto;justify-content:center;padding:0 8px;white-space:nowrap}
  .obras{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:28px}
  .obras figure{border-radius:0}
 }
+@media(max-width:900px){.disco,.juego,.pedido,.fila,#contact .ancho{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.juego{margin-top:92px}}          @media(max-width:700px){
+ #menu{gap:clamp(0px,1vw,8px)}#menu [href="#about"],#menu [href="#listen"]{display:none}#menu a{flex:none;padding:0 5px;font-size:clamp(14.5px,4.1vw,16px)}#menu a:first-child{margin-left:-6px}
+ #commissions .cabeza,#projects .cabeza,#listen .cabeza{padding-inline:0}
+ #onda{height:242px;margin-inline:calc(-1*max(5vw,16px));width:100vw}#suena{min-width:104px}
+ .canales{grid-template-columns:minmax(0,1fr)}
+ .oferta{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;padding:12px}.oferta img{width:84px;height:100%;min-height:84px;grid-row:1/4}
+ .oferta b{grid-column:2;grid-row:3;display:flex;gap:10px;align-items:baseline;text-align:left}.oferta b i{display:inline}
+ #contact ul{gap:0 18px}#contact li>*{gap:10px;min-height:58px}#contact li h3{font-size:17px}#contact li svg{width:22px;height:22px}#contact li small{font-size:14px}
+ .mandos{flex-wrap:wrap}#quiero{flex-basis:100%}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:420px){#contact li>*{gap:7px}#contact li h3{font-size:15px}#contact li small{font-size:13px}}
 </style>
 </head>
 <body>
+<nav id="menu" aria-label="Main"><a href="#top" aria-label="Scenes in letters, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8l8 8-8 8" fill="none" stroke="#f6e8c9" stroke-width="4"/><path d="M17 7h9v18h-9z" fill="#ff5f4c"/></svg><span>Scenes in letters</span></a><a href="#work">Work</a><a href="#listen">Listen</a><a href="#commissions">Commissions</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <div class="portada" id="top">
  <img src="escenas/ansky.jpg" width="1813" height="1020" fetchpriority="high" alt="A black hole inside a ring of bent light, at dusk over a sea of clouds, with two small cats in helmets lying on a peak">
  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="escenas/ansky_celular.mp4" media="(max-width:700px)"><source src="escenas/ansky.mp4"></video>
  <header>
   <h1>Small scenes made of letters</h1>
   <p>Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.</p>
-  <div class="botones"><a class="boton" id="ver" href="#work" hidden>See the work</a></div>
+  <div class="botones"><a class="boton" id="ver" href="#work" hidden>See the work</a><a class="boton hueco" href="#commissions">Commission one</a></div>
  </header>
- <div class="pista"><span>Ansky. Quiet for twenty years, it lit up in December 2019.</span></div>
+ <div class="pista"><span>Ansky. Quiet for twenty years, it lit up in December 2019. <a href="https://arxiv.org/abs/2504.07169" target="_blank" rel="noopener">Read the paper</a></span></div>
 </div>
 
 <main>
 <section class="banda" id="work" hidden><div class="ancho">
- <h2>Work</h2>
- <p>Open a scene to see its letters.</p>
+ <div class="cabeza"><div><h2>Work</h2><p>Open a scene to see its letters. It is all space for now. Other places and things come next.</p></div><div class="filtros" id="filtros" role="group" aria-label="Show"></div></div>
  <div class="obras" id="escenas"></div>
 </div></section>
+
+<pre class="orilla" aria-hidden="true" data-de="#0a0920" data-a="#17155a"></pre>
+<section class="banda" id="listen"><div class="ancho">
+ <div class="cabeza"><div><h2>Listen</h2><p>Four songs from Late Starlight. The letters are the notes: low ones at the bottom, high ones on top.</p></div></div>
+ <canvas id="onda" aria-hidden="true"></canvas>
+ <div class="disco">
+  <div>
+   <div class="ahora"><button class="boton" id="suena" type="button">[ play ]</button><div><h3 id="pieza"></h3><small id="deque"></small></div></div>
+   <div class="avance"><input type="range" id="donde" min="0" max="100" step="1" value="0" aria-label="Position in the song"><code id="van"></code></div>
+  </div>
+  <ul id="canciones"></ul>
+  <div><div class="botones" id="tiendas"></div><p class="hecha">Music made with AI.</p></div>
+ </div>
+</div></section>
+<button id="mini" type="button" hidden></button>
+<pre class="orilla" aria-hidden="true" data-de="#17155a" data-a="#f6e8c9"></pre>
+<section class="banda" id="commissions"><div class="ancho">
+ <h2>Commissions</h2>
+ <div class="cabeza"><p id="abierto"></p><div class="filtros" id="moneda" role="group" aria-label="Currency"><button type="button" value="usd">USD</button><button type="button" value="mxn">MXN</button></div></div>
+ <p class="borrador" id="borrador">Draft. Prices, days, spots and terms are not final.</p>
+ <form class="pedido" id="pedido" onsubmit="return false">
+  <fieldset id="ofertas" aria-label="What to make"></fieldset>
+  <div class="nota">
+   <h3 id="que"></h3>
+   <label class="campo" id="enCual">Which scene<select id="escena"></select></label>
+   <div id="extras" style="margin-top:10px"></div>
+   <label class="campo">What do you have in mind?<textarea id="idea" rows="3" placeholder="A gray cat called Miso, asleep on the rings"></textarea></label>
+   <div id="suma" aria-live="polite"></div>
+   <div class="botones"><button class="boton" type="button" id="pide">Copy this request</button><a class="boton hueco" id="manda" hidden>Send by email</a></div>
+  </div>
+ </form>
+ <div class="fila">
+  <div><h3>In every order</h3><p>4K video and still image, ready to post. A sketch before the long work starts. Two rounds of changes. Yours to use at home, on stream and on your accounts.</p><button class="boton liso" type="button" id="verTerminos">Read the terms</button></div>
+  <div><h3>The line</h3><ul id="fila" style="margin-top:12px"></ul><p id="turno"></p></div>
+ </div>
+</div></section>
+<pre class="orilla" aria-hidden="true" data-de="#f6e8c9" data-a="#030208"></pre>
+
+<section class="banda" id="about">
+ <img src="escenas/saturno_cerca.jpg" width="2600" height="1090" loading="lazy" alt="Saturn and its rings up close, where every bit of light is a letter or a symbol">
+ <div class="ancho">
+  <h2>Up close, it is all text. Except the cats.</h2>
+  <p>The light in each scene is worked out from real physics. Then every piece of it becomes a letter, a number or a symbol.</p>
+  <p>This is Saturn, a grid of 302 by 85 characters.</p>
+ </div>
+</section>
+
+<pre class="orilla" aria-hidden="true" data-de="#030208" data-a="#f6e8c9"></pre>
+<section class="banda" id="projects"><div class="ancho">
+ <div class="cabeza"><div><h2>Projects</h2><p>Where these cats and black holes come from.</p></div></div>
+ <div class="juego">
+  <div class="pantalla" id="pantalla"><img src="escenas/juego.jpg" width="1080" height="700" loading="lazy" alt="A small cat in a helmet orbiting a black hole, inside the game"></div>
+  <div><h3>The game</h3><p>Small cat, big black holes. It is still being made, and this is where you will be able to help finish it.</p><div class="botones" id="apoya"></div></div>
+ </div>
+ <div class="canales" id="canales"></div>
+</div></section>
+<pre class="orilla" aria-hidden="true" data-de="#f6e8c9" data-a="#17155a"></pre>
+<section class="banda" id="contact"><div class="ancho">
+ <div><h2>Contact</h2><p>For a commission, a collaboration or a question about a scene. English or Spanish.</p><div class="botones" id="escribe"></div></div>
+ <ul id="redes"></ul>
+</div></section>
+<pre class="orilla" aria-hidden="true" data-de="#17155a" data-a="#0a0920"></pre>
 </main>
 
-<footer class="banda"><div class="ancho"><p>New scenes go up here when they are ready.</p><a class="boton hueco" href="#top">Back to top</a></div></footer>
+<footer class="banda"><div class="ancho"><p id="reloj">New scenes go up here when they are ready.</p><a class="boton hueco" href="#top">Back to top</a></div></footer>
 
-<dialog id="grande"><div><h3 id="titulo"></h3><button class="boton" id="cerrar" type="button">Close</button></div><div id="dentro" style="display:block"></div></dialog>
+<dialog id="grande" aria-labelledby="titulo"><div><h3 id="titulo"></h3><button class="boton" id="cerrar" type="button">Close</button></div><div id="dentro" style="display:block"></div><div><p id="linea"></p><div class="mandos"><button class="boton hueco" id="antes" type="button" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button class="boton hueco" id="sigue" type="button" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><a class="boton hueco largo" id="fuente" target="_blank" rel="noopener"></a><button class="boton hueco largo" id="copia" type="button">Copy link</button><button class="boton largo" id="quiero" type="button">Put your cat in it</button></div></div></dialog>
+
+<dialog id="terminos" aria-labelledby="tTitulo"><div><h3 id="tTitulo">Terms</h3><button class="boton" id="cerrarT" type="button">Close</button></div><section>
+ <article><h4>What I make</h4>Almost anything: places, animals, objects, landscapes, space, ideas from science.</article>
+ <article><h4>What I don’t make</h4>Characters or logos that belong to someone else, real people who have not agreed to it, adult scenes, or anything hateful.</article>
+ <article><h4>Payment</h4>In US dollars or Mexican pesos. Orders under US$50 (MX$1,000) are paid before I start. Larger ones, half before and half when you approve the final piece.</article>
+ <article><h4>Changes</h4>Two rounds are included. If you want something different after approving the sketch, I tell you the price first.</article>
+ <article><h4>Delivery</h4>MP4 and PNG, up to 4K, by download link. The days count from the payment, once I have everything I need from you.</article>
+ <article><h4>What you can do with it</h4>Use it at home, on stream and on your own accounts. Selling it, or using it for a brand, needs the commercial option. The artwork stays mine, and I may show it here unless you ask me not to.</article>
+ <article><h4>Refunds</h4>All of it if I have not started. Half after the sketch. None once the piece is finished.</article>
+ <article><h4>Talking to me</h4>I answer within two working days. Photos, links and bad drawings all help.</article>
+</section></dialog>
 
 <script>
 {
 const $ = i => document.getElementById(i);
 const ESCENAS = [
- ['m82', 'Cigar Galaxy', 'Stars are born here ten times faster than at home.', 'A tilted blue and gold galaxy with red gas blowing out of its center', .45],
- ['ton618', 'TON 618', 'A black hole of 66 billion suns, or 40, depending on who weighs it.', 'A huge black hole wrapped in bent bands of light, with two small cats in helmets tied by a thread', .6],
- ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet stretching', .74],
- ['hoag', 'Hoag’s Object', 'Nobody knows for sure how this ring was made.', 'A golden ball of stars inside a wide blue ring', .42],
- ['rbh1', 'RBH-1', 'A black hole kicked out of its galaxy. Maybe. Nobody is sure yet.', 'A runaway black hole behind a red and teal shock wave, seen from a comet where a cat plays', .57],
- ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets batting a ball of yarn', .43],
- ['choque', 'Two spirals', 'When galaxies collide, their stars almost never touch.', 'Two spiral galaxies pulling at each other above a rocky shore with a cat and a telescope', .63],
- ['j0529', 'J0529-4351', 'A black hole whose light pushes harder than its gravity pulls.', 'A cat in a helmet falling through a blue and gold storm around a black hole', .46],
- ['jupiter', 'Jupiter', 'From Io. It outweighs all the other planets combined.', 'Jupiter over the erupting volcanoes of Io, with a cat in a helmet', .44],
+ ['m82', 'Cigar Galaxy', 'Stars are born here ten times faster than at home.', 'A tilted blue and gold galaxy with red gas blowing out of its center', .45, 'galaxy', 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/'],
+ ['ton618', 'TON 618', 'A black hole of 66 billion suns, or 40, depending on who weighs it.', 'A huge black hole wrapped in bent bands of light, with two small cats in helmets tied by a thread', .6, 'hole', 'https://arxiv.org/abs/2111.06409'],
+ ['marte', 'Mars', 'From Gale crater, where the sunset is blue.', 'Blue sunset on Mars, with the Curiosity rover and a small cat in a helmet stretching', .74, 'planet', 'https://science.nasa.gov/resource/sunset-in-mars-gale-crater/'],
+ ['hoag', 'Hoag’s Object', 'Nobody knows for sure how this ring was made.', 'A golden ball of stars inside a wide blue ring', .42, 'galaxy', 'https://science.nasa.gov/image-article/apod-2002-september-9-hoags-object-a-strange-ring-galaxy/'],
+ ['rbh1', 'RBH-1', 'A black hole kicked out of its galaxy. Maybe. Nobody is sure yet.', 'A runaway black hole behind a red and teal shock wave, seen from a comet where a cat plays', .57, 'hole', 'https://arxiv.org/abs/2512.04166'],
+ ['saturno', 'Saturn', 'From Iapetus. On average, it is less dense than water.', 'Saturn and its rings over a cratered moon, with two cats in helmets batting a ball of yarn', .43, 'planet', 'https://science.nasa.gov/saturn/facts/'],
+ ['choque', 'Two spirals', 'When galaxies collide, their stars almost never touch.', 'Two spiral galaxies pulling at each other above a rocky shore with a cat and a telescope', .63, 'galaxy', 'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/'],
+ ['j0529', 'J0529-4351', 'A black hole whose light pushes harder than its gravity pulls.', 'A cat in a helmet falling through a blue and gold storm around a black hole', .46, 'hole', 'https://arxiv.org/abs/2509.13911'],
+ ['jupiter', 'Jupiter', 'From Io. It outweighs all the other planets combined.', 'Jupiter over the erupting volcanoes of Io, with a cat in a helmet', .44, 'planet', 'https://science.nasa.gov/jupiter/'],
+];
+const TEMAS = { hole: ['Black hole', 'Black holes'], planet: ['Planet', 'Planets'], galaxy: ['Galaxy', 'Galaxies'] };
+const PESOS = 20;
+const BORRADOR = true, ABIERTO = 'Opening soon. Pick something and see what it would cost.';
+const OFERTAS = [
+  ['cat', 'Your cat here', 'Your pet, in a helmet, inside one of these scenes.', 20, 7, 3],
+  ['photo', 'Your picture in letters', 'A photo or a short clip of yours, turned into text.', 12, 4, 3],
+  ['loop', 'A small scene', 'A new loop of six to eight seconds. One place, one thing going on.', 70, 14, 2],
+  ['place', 'A big scene', 'Any place or thing: a city, a forest, your street, a far galaxy.', 150, 25, 1],
+  ['science', 'For a talk, a paper or a class', 'Your data or your idea as a figure, a loop or a cover.', null, null, 1],
+];
+const EXTRAS = [['pet', 'One more pet or person', 8], ['tall', 'Upright version for phones', 8], ['rush', 'Rush, a third faster', .3], ['sell', 'Commercial use', .4]];
+const FILA = [];
+const JUEGO = { trailer: '', apoyo: '' };
+const CANALES = [
+  ['canal_starlight', 'Late Starlight', 'The long versions of these scenes, with calm music to study, rest or sleep.', 'https://www.youtube.com/@latestarlightmusic'],
+  ['canal_proveit', 'Prove It, Ramona', 'Physics, maths, data and AI, explained. One cat wants proof and the other one has to bring it.', ''],
+];
+const MUSICA = { spotify: '', apple: '' };
+const CANCIONES = [
+  ['slowly', 'Drawn Out Slowly', 'Slow blues, for falling into a black hole.', 156, '#ffab66'],
+  ['waltz', 'Moonlight Waltz at the Edge', 'A waltz for moons and planets.', 166, '#ffdc7a'],
+  ['snow', 'Beneath the Heavy Snow', 'Far voices, for a black hole nobody can leave.', 174, '#b4d9ff'],
+  ['falling', 'Falling Back In', 'Low strings, for two galaxies that collide.', 147, '#86e6cb'],
+];
+const CONTACTO = { correo: '', discord: '' };
+const LINKS = [
+  ['Instagram', '', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/>'],
+  ['TikTok', '', '<path d="M14 3v11.5a4 4 0 1 1-4-4M14 3a5.5 5.5 0 0 0 5.5 5.5"/>'],
+  ['YouTube', 'https://www.youtube.com/@latestarlightmusic', '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>'],
+  ['X', '', '<path d="M4 4h3.6L20 20h-3.6zM19 4l-6.4 7M5 20l6.4-7"/>'],
+  ['Threads', '', '<path d="M18.5 8.5C17.6 5 15.3 3 12 3 7 3 4.5 6.5 4.5 12S7 21 12 21c4 0 6.8-2.1 6.8-5.2 0-3-2.8-4.7-6.3-4.7-2.5 0-4 1.1-4 2.9 0 1.7 1.4 2.7 3.2 2.7 2.8 0 4-2.1 3.8-5-.2-2.7-1.5-4-3.6-4-1.4 0-2.5.5-3.2 1.6"/>'],
+  ['Bluesky', '', '<path d="M12 11C10.5 8 7 4.5 4.5 4 2.5 3.6 3 8 3.5 10.5 4 13 6 13.8 8.5 13.5 5 14.2 4.5 16.5 7 18.7c2.5 2.2 4.3-1 5-3 .7 2 2.5 5.2 5 3 2.5-2.2 2-4.5-1.5-5.2 2.5.3 4.5-.5 5-3C21 8 21.5 3.6 19.5 4 17 4.5 13.5 8 12 11z"/>'],
+  ['Mastodon', '', '<path d="M20.5 11.5c0 3.5-2 5-4.5 5.3-2.5.3-5 .3-7.5-.2 0 2.5 2.5 3.2 7 2.6-1 1.5-3 1.8-5.5 1.6-4-.4-6.5-3.3-6.5-8.8V8.5C3.5 5 6 3.5 9 3.3c2-.2 4-.2 6 0 3 .2 5.5 1.7 5.5 5.2zM8 13V9.5c0-2.5 4-2.5 4 0V12M12 9.5c0-2.5 4-2.5 4 0V13"/>'],
+  ['Tumblr', '', '<path d="M10 3v4H7v3h3v6c0 3.5 2.5 5 7 4v-3.5c-2 .7-3.5.4-3.5-1.5v-5H17V7h-3.5V3z"/>'],
+  ['Ko-fi', '', '<path d="M3 7h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 8.5h1.5a3 3 0 0 1 0 6H17"/><path d="M10 14.5l-2.3-2.2a1.4 1.4 0 0 1 2.3-1.6 1.4 1.4 0 0 1 2.3 1.6z"/>'],
+  ['itch.io', '', '<path d="M4.5 4h15L21 8c0 3-4.5 3-4.5 0 0 3-4.5 3-4.5 0 0 3-4.5 3-4.5 0C7.5 11 3 11 3 8zM5 11v9h14v-9M12 13.5l-3 3h2V18h2v-1.5h2z"/>'],
 ];
 const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches, CELULAR = matchMedia('(max-width: 700px)').matches;
-const pieza = ([n, t, s, alt], i) => `<button type="button" data-i="${i}"><figure><img src="escenas/${n}_chica.jpg"${i ? '' : ` srcset="escenas/${n}_chica.jpg 1240w, escenas/${n}.jpg 1813w" sizes="min(1240px, 100vw)"`} width="1813" height="1020" loading="lazy" alt="${alt}">${QUIETO ? '' : `<video src="escenas/${n}${i || CELULAR ? '_chica' : ''}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`}</figure><h3>${t}</h3><small>${s}</small></button>`;
+const EN_4K = ['saturno'];
+const pieza = ([n, t, s, alt, , tema], i) => `<button type="button" data-i="${i}"${i ? '' : ' class="ancha"'}><figure><img src="escenas/${n}_chica.jpg"${i ? '' : ` srcset="escenas/${n}_chica.jpg 1240w, escenas/${n}.jpg 1813w" sizes="min(1240px, 100vw)"`} width="1813" height="1020" loading="lazy" alt="${alt}">${QUIETO ? '' : `<video src="escenas/${n}${i || CELULAR ? '_chica' : ''}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`}</figure><h3>${t}<span>${TEMAS[tema][0]}</span></h3><small>${s}</small></button>`;
 $('escenas').innerHTML = ESCENAS.map(pieza).join('');
 $('work').hidden = $('ver').hidden = !ESCENAS.length;
 
-const vacia = () => { const v = $('dentro').querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } $('dentro').replaceChildren(); };
-const abre = (titulo, nodo) => { vacia(); $('titulo').textContent = titulo; $('dentro').append(nodo); $('grande').showModal(); };
-$('escenas').addEventListener('click', e => {
+const botones = [...$('escenas').children], tema = i => ESCENAS[i][5], alaVista = () => botones.filter(b => !b.hidden).map(b => +b.dataset.i);
+$('filtros').innerHTML = [['', 'All'], ...Object.entries(TEMAS).map(([k, v]) => [k, v[1]])].map(([k, v]) => `<button type="button" data-tema="${k}" aria-pressed="${!k}">${v}<b>${ESCENAS.filter(e => !k || e[5] === k).length}</b></button>`).join('');
+$('filtros').addEventListener('click', e => {
  const b = e.target.closest('button'); if (!b) return;
- const [n, t, , alt, donde] = ESCENAS[b.dataset.i], d = $('dentro'), v = document.createElement(QUIETO ? 'img' : 'video');
- v.width = 1812; v.height = 1020;
+ for (const o of $('filtros').children) o.setAttribute('aria-pressed', o === b);
+ botones.forEach((o, i) => { o.hidden = b.dataset.tema && tema(i) !== b.dataset.tema; });
+ const primera = alaVista()[0]; botones.forEach((o, i) => o.classList.toggle('ancha', i === primera));
+});
+$('redes').innerHTML = LINKS.map(([n, url, dibujo]) => { const q = url ? 'a' : 'div'; return `<li><${q}${url ? ` href="${url}" target="_blank" rel="noopener"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${dibujo}</svg><h3>${n}</h3>${url ? '' : '<small>Soon</small>'}</${q}></li>`; }).join('');
+
+const boton = (texto, url, clase = '') => url ? `<a class="boton ${clase}" href="${url}" target="_blank" rel="noopener">${texto}</a>` : `<button class="boton ${clase}" type="button" disabled>${texto} soon</button>`;
+$('canales').innerHTML = CANALES.map(([img, n, que, url]) => `<article><img src="escenas/${img}.jpg" width="1240" height="698" loading="lazy" alt=""><h3>${n}</h3><p>${que}</p>${boton(url ? 'Watch on YouTube' : 'On YouTube', url)}</article>`).join('');
+$('apoya').innerHTML = boton(JUEGO.apoyo ? 'Back it on Kickstarter' : 'On Kickstarter', JUEGO.apoyo);
+if (!QUIETO) $('pantalla').insertAdjacentHTML('afterbegin', '<video src="escenas/juego.mp4" poster="escenas/juego.jpg" width="1080" height="700" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>'), $('pantalla').querySelector('img').remove();
+$('pantalla').insertAdjacentHTML('beforeend', JUEGO.trailer ? `<a href="${JUEGO.trailer}" target="_blank" rel="noopener">[ play trailer ]</a>` : '<span>[ trailer soon ]</span>');
+{
+ const son = new Audio(), onda = $('onda'), lapiz = onda.getContext('2d'), FILAS = 22, POR_S = 8, AQUI = .3, TIRA = ['', '.:', ':;', '|!;', 'JT|', 'TJg', 'gyQ', 'QO8', '8#Q', '@#M'];
+ let va = 0, tocada = false, notas = {}, seVe = false, ancho = 0, celda = 11, alto = 15, ultimo = 0;
+ son.preload = 'none';
+ const reloj = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, dura = () => son.duration || CANCIONES[va][3];
+ const pinta = () => {
+  const d = notas[CANCIONES[va][0]], color = CANCIONES[va][4], t = tocada ? son.currentTime : 21, ya = t * POR_S, x0 = ancho * AQUI, vivo = !son.paused && !QUIETO;
+  lapiz.clearRect(0, 0, ancho, alto * FILAS);
+  if (!d) return;
+  for (let k = Math.max(0, Math.floor(ya - x0 / celda) - 1), fin = Math.min(d.length / FILAS, ya + (ancho - x0) / celda + 1); k < fin; k++) {
+   const lejos = k + .5 - ya, cerca = Math.exp(-lejos * lejos / 2.5), x = x0 + (k - ya) * celda, orilla = Math.min(1, (x + celda) / 90, (ancho - x) / 90);
+   lapiz.fillStyle = tocada && cerca > .3 ? '#fff' : lejos < 0 || !tocada ? color : '#7f7bdb';
+   for (let f = 0; f < FILAS; f++) {
+    const n = d.charCodeAt(k * FILAS + f) - 48; if (!n) continue;
+    lapiz.globalAlpha = Math.max(0, orilla) * (.3 + .7 * n / 9);
+    lapiz.fillText(TIRA[n][(k * 7 + f * 13) % TIRA[n].length], x, alto * (FILAS - f - .22) - (vivo ? cerca * n * .75 : 0));
+   }
+  }
+  lapiz.globalAlpha = 1;
+ };
+ const tamano = () => {
+  const k = Math.min(devicePixelRatio, 2); ancho = onda.clientWidth; alto = onda.clientHeight / FILAS; celda = alto * .74;
+  onda.width = ancho * k; onda.height = alto * FILAS * k; lapiz.setTransform(k, 0, 0, k, 0, 0);
+  lapiz.font = `700 condensed ${alto * .92}px "Martian Mono",Consolas,monospace`; pinta();
+ };
+ const cuadro = ms => { if (son.paused || !seVe) return; if (ms - ultimo > 30) { ultimo = ms; pinta(); } requestAnimationFrame(cuadro); };
+ const letrero = () => {
+  const [, t, q, , color] = CANCIONES[va], para = son.paused;
+  $('pieza').textContent = t; $('deque').textContent = q; $('suena').textContent = para ? '[ play ]' : '[ pause ]';
+  $('mini').textContent = `${para ? '[>]' : '[||]'} ${t}`; $('mini').setAttribute('aria-label', `${para ? 'Play' : 'Pause'} ${t}`); $('mini').hidden = seVe || !tocada;
+  $('canciones').style.setProperty('--tono', color);
+  [...$('canciones').querySelectorAll('button')].forEach((b, i) => { b.toggleAttribute('aria-current', i === va); b.firstChild.textContent = i !== va ? '[  ]' : para ? '[> ]' : '[||]'; });
+ };
+ const hora = () => { const t = son.currentTime; $('donde').max = Math.floor(dura()); $('donde').value = t; $('donde').setAttribute('aria-valuetext', reloj(t)); $('van').textContent = `${reloj(t)} / ${reloj(dura())}`; if (QUIETO || son.paused) pinta(); };
+ const pon = i => { va = (i + CANCIONES.length) % CANCIONES.length; son.src = `musica/${CANCIONES[va][0]}.mp3`; letrero(); hora(); };
+ const toca = () => {
+  tocada = true;
+  son.play().catch(e => { if (e.name !== 'AbortError') $('deque').textContent = 'This song did not load. Try again.'; });
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: CANCIONES[va][1], artist: 'Late Starlight', artwork: [{ src: new URL('escenas/canal_starlight.jpg', document.baseURI).href, sizes: '1240x698', type: 'image/jpeg' }] });
+ };
+ const alterna = () => son.paused ? toca() : son.pause(), salta = k => { pon(va + k); toca(); };
+ $('canciones').innerHTML = CANCIONES.map(([, t, , s], i) => `<li><button type="button" data-i="${i}"><b aria-hidden="true"></b>${t}<span>${reloj(s)}</span></button></li>`).join('');
+ $('canciones').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (+b.dataset.i === va && tocada) alterna(); else { pon(+b.dataset.i); toca(); } });
+ $('tiendas').innerHTML = boton('Late Starlight on YouTube', CANALES[0][3], 'hueco') + boton('Spotify', MUSICA.spotify) + boton('Apple Music', MUSICA.apple);
+ $('suena').addEventListener('click', alterna); $('mini').addEventListener('click', alterna); onda.addEventListener('click', alterna);
+ $('donde').addEventListener('input', e => { tocada = true; if (son.readyState) son.currentTime = +e.target.value; else { son.addEventListener('loadedmetadata', () => { son.currentTime = +e.target.value; }, { once: true }); son.preload = 'metadata'; son.load(); } });
+ for (const e of ['play', 'pause']) son.addEventListener(e, () => { letrero(); hora(); requestAnimationFrame(cuadro); });
+ for (const e of ['timeupdate', 'seeked', 'loadedmetadata']) son.addEventListener(e, hora);
+ son.addEventListener('ended', () => { if (va < CANCIONES.length - 1) salta(1); else { tocada = false; pon(0); } });
+ if ('mediaSession' in navigator) for (const [a, f] of [['play', toca], ['pause', () => son.pause()], ['previoustrack', () => salta(-1)], ['nexttrack', () => salta(1)]]) try { navigator.mediaSession.setActionHandler(a, f); } catch {}
+ new IntersectionObserver(([e]) => { seVe = e.isIntersecting; letrero(); requestAnimationFrame(cuadro); }).observe($('listen'));
+ const trae = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; trae.disconnect(); fetch('musica/notas.json').then(r => r.json()).then(l => { for (const c of l) notas[c.clave] = c.notas; pinta(); }).catch(() => {}); }, { rootMargin: '1200px' });
+ trae.observe(onda); new ResizeObserver(tamano).observe(onda); document.fonts?.ready.then(tamano);
+ pon(0);
+}
+{
+ const POSES = { lava: [61, 7.6, 40, 38], musica: [51, 6.4, 40, 39], asoma: [38, 4.8, 47, 42], amasa: [72, 9, 60, 41], estira: [56, 7, 64, 43], juntas: [38, 4.8, 87, 55] };
+ const LUGARES = {
+  lava: [$('work').querySelector('h2'), 'after', .8, 0], musica: [$('onda'), 'after', .86, 20], asoma: [document.querySelector('.nota'), 'prepend', .84, -36],
+  amasa: [$('about').previousElementSibling, 'after', .3, 12], estira: [document.querySelector('.juego'), 'prepend', .76, 0], juntas: [$('contact').nextElementSibling, 'after', .66, 8],
+ };
+ for (const [pose, [junto, como, x, sube]] of Object.entries(LUGARES)) {
+  if (!junto) continue;
+  const [cuadros, seg, an, al] = POSES[pose], l = document.createElement('div'), g = document.createElement('div');
+  l.className = 'lugar' + (como === 'prepend' ? ' arriba' : ''); l.setAttribute('aria-hidden', 'true'); g.className = 'gata';
+  g.style.cssText = `left:${x * 100}%;bottom:${Math.max(0, sube)}px;width:${an * 2}px;height:${al * 2 + Math.min(0, sube)}px;--alto:${al * 2}px;background-image:url(gata/${pose}.png);background-position-x:${-an * 2 * (cuadros >> 1)}px`;
+  if (!QUIETO) g.animate({ backgroundPositionX: ['0px', -an * 2 * cuadros + 'px'] }, { duration: seg * 1000, iterations: Infinity, easing: `steps(${cuadros})` });
+  l.append(g); junto[como](l);
+ }
+}
+
+const copia = async (texto, b, antes = b.textContent) => {
+ let ok = true;
+ try { await navigator.clipboard.writeText(texto); } catch { const c = document.createElement('textarea'); c.value = texto; (b.closest('dialog') || document.body).append(c); c.select(); ok = document.execCommand('copy'); c.remove(); }
+ b.textContent = ok ? 'Copied' : 'Not copied'; setTimeout(() => { b.textContent = antes; }, 1600);
+};
+$('escribe').innerHTML = (CONTACTO.correo ? `<a class="boton" href="mailto:${CONTACTO.correo}">Email me</a>` : '<button class="boton" type="button" disabled>Email soon</button>') + (CONTACTO.discord ? '<button class="boton hueco" type="button" id="discord">Copy my Discord</button>' : '<button class="boton hueco" type="button" disabled>Discord soon</button>');
+$('discord')?.addEventListener('click', e => copia(CONTACTO.discord, e.target));
+let mxn = /Mexico|Merida|Monterrey|Cancun|Tijuana|Chihuahua|Hermosillo|Mazatlan|Matamoros|Ojinaga|Juarez|Bahia_Banderas/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+const dinero = (n, m = mxn) => m ? 'MX$' + (Math.round(n) * PESOS).toLocaleString('en-US') : 'US$' + Math.round(n), renglon = (a, b, clase = '') => `<div class="${clase}"><span>${a}</span><i aria-hidden="true">${'.'.repeat(90)}</i><span>${b}</span></div>`;
+$('abierto').textContent = ABIERTO; $('borrador').hidden = !BORRADOR;
+$('ofertas').innerHTML = OFERTAS.map(([k, t, q], i) => `<label class="oferta"><input type="radio" name="oferta" value="${k}"${i ? '' : ' checked'}><img src="escenas/pide_${k}.jpg" width="396" height="264" loading="lazy" alt=""><h3>${t}</h3><small>${q}</small><b></b></label>`).join('');
+$('escena').innerHTML = ['Ansky', ...ESCENAS.map(e => e[1])].map(t => `<option>${t}</option>`).join('');
+$('extras').innerHTML = EXTRAS.map(([k, t, n]) => `<label><input type="checkbox" value="${k}">${t}<span></span></label>`).join('');
+const precios = () => {
+ $('ofertas').querySelectorAll('b').forEach((b, i) => { const [, , , p, dias] = OFERTAS[i]; b.innerHTML = p ? `from ${dinero(p)}<i>${dias} days</i>` : 'Ask<i>per project</i>'; });
+ $('extras').querySelectorAll('span').forEach((e, i) => { const n = EXTRAS[i][2]; e.textContent = n < 1 ? `+${n * 100}%` : '+' + dinero(n); });
+ for (const b of $('moneda').children) b.setAttribute('aria-pressed', (b.value === 'mxn') === mxn);
+ suma();
+};
+$('moneda').addEventListener('click', e => { if (e.target.value) { mxn = e.target.value === 'mxn'; precios(); } });
+const pedido = () => {
+ const o = OFERTAS.find(e => e[0] === $('pedido').elements.oferta.value), x = EXTRAS.filter(([k]) => $('extras').querySelector(`[value=${k}]`).checked);
+ const base = (o[3] || 0) + x.reduce((a, [, , n]) => a + (n < 1 ? 0 : n), 0), total = base + x.reduce((a, [, , n]) => a + (n < 1 ? Math.round(base * n) : 0), 0);
+ return { o, x, base, total, dias: o[4] && Math.ceil(o[4] * (x.some(e => e[0] === 'rush') ? 2 / 3 : 1)), donde: o[0] === 'cat' ? $('escena').value : '' };
+};
+const suma = () => {
+ const { o, x, base, total, dias, donde } = pedido();
+ $('que').textContent = o[1]; $('enCual').hidden = !donde;
+ $('suma').innerHTML = (o[3] ? renglon(o[1], dinero(o[3])) : '') + x.map(([, t, n]) => renglon(t, !o[3] ? 'yes' : dinero(n < 1 ? base * n : n))).join('') + (o[3] ? renglon('From', dinero(total), 'total') + renglon(mxn ? 'In dollars' : 'In pesos', dinero(total, !mxn)) + renglon('Ready in about', dias + ' days') : renglon('Price and days', 'we agree first', 'total'));
+};
+const carta = () => { const { o, x, total, dias, donde } = pedido(), idea = $('idea').value.trim(); return `Hi! I would like to order: ${o[1]}${donde ? `, in the ${donde} scene` : ''}.\n${x.length ? `With: ${x.map(e => e[1].toLowerCase()).join('; ')}.\n` : ''}${o[3] ? `The page says from ${dinero(total)} (${dinero(total, !mxn)}), in about ${dias} days.\n` : ''}${idea ? `\nWhat I have in mind: ${idea}\n` : ''}`; };
+$('pedido').addEventListener('input', suma); precios();
+$('pide').addEventListener('click', e => copia(carta(), e.target));
+if (CONTACTO.correo) { $('manda').hidden = false; $('manda').addEventListener('click', e => { e.currentTarget.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Commission: ' + pedido().o[1])}&body=${encodeURIComponent(carta())}`; }); }
+
+$('fila').innerHTML = FILA.map(([q, a, cuando]) => `<li>${q}<code>${'█'.repeat(Math.round(a * 12))}<u>${'░'.repeat(12 - Math.round(a * 12))}</u></code><small>${cuando}</small></li>`).join('') + OFERTAS.map(o => { const van = FILA.filter(f => f[0] === o[1]).length; return `<li>${o[1]}<code aria-hidden="true">${'[x]'.repeat(van)}<u>${'[ ]'.repeat(Math.max(o[5] - van, 0))}</u></code><small>${o[5] - van > 0 ? o[5] - van + ' free' : 'full'}</small></li>`; }).join('');
+$('turno').textContent = FILA.length ? '' : 'Nobody is waiting yet. The first spot is yours.';
+$('verTerminos').addEventListener('click', () => $('terminos').showModal()); $('cerrarT').addEventListener('click', () => $('terminos').close());
+document.querySelectorAll('.orilla').forEach(o => {
+ const DENSO = [' ', ' ', '.', ':', ';', '|', 'T', 'J', 'g', 'Q', '8', '#', '@', 'M'], F = 9;
+ o.style.background = `linear-gradient(${o.dataset.de} 45%, ${o.dataset.a})`; o.style.color = o.dataset.a;
+ o.textContent = Array.from({ length: F }, (_, f) => Array.from({ length: Math.ceil(innerWidth / 5) + 40 }, (_, i) => DENSO[Math.max(0, Math.min(DENSO.length - 1, Math.floor(((f + .5) / F + .1 * Math.sin(i / 9) + .07 * Math.sin(i / 3.7) + .34 * (Math.random() - .5)) * DENSO.length)))]).join('')).join('\n');
+});
+const secciones = new IntersectionObserver(es => es.forEach(e => { const a = $('menu').querySelector(`[href="#${e.target.id}"]`); if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54%' });
+document.querySelectorAll('main section').forEach(e => secciones.observe(e));
+const reloj = () => {
+ const t = Date.now(), g = (357.529 + .98560028 * (t / 864e5 - 10957.5)) * Math.PI / 180, viaje = 499.0048 * (1.00014 - .01671 * Math.cos(g) - .00014 * Math.cos(2 * g)), hora = d => new Date(d).toLocaleTimeString('en-US');
+ $('reloj').textContent = `It is ${hora(t)}. The sunlight reaching Earth now left the Sun at ${hora(t - viaje * 1000)}.`;
+};
+reloj(); setInterval(reloj, 1000);
+const nombre = i => ESCENAS[i][1].toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-'), cual = () => ESCENAS.findIndex((_, i) => '#' + nombre(i) === location.hash);
+const PAGINA = 'https://adolfokaiser.github.io/scenes-in-letters/';
+const barra = h => { const mia = history.state?.mia; try { history[h && !mia && !$('grande').dataset.liga ? 'pushState' : 'replaceState'](h && !$('grande').dataset.liga || mia ? { mia: true } : null, '', h || location.pathname + location.search); } catch {} };
+let actual = 0;
+const vacia = () => { const v = $('dentro').querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } $('dentro').replaceChildren(); };
+const ver = (i, deLiga) => {
+ const [n, t, s, alt, donde, , fuente] = ESCENAS[i], d = $('dentro'), ya = $('grande').open, v = document.createElement(QUIETO ? 'img' : 'video');
+ v.width = 1812; v.height = 1020; actual = i;
  if (!QUIETO) { Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, poster: `escenas/${n}.jpg` }); v.setAttribute('aria-label', alt); v.setAttribute('role', 'img'); }
  else v.alt = alt;
- v.src = `escenas/${n}.${QUIETO ? 'jpg' : 'mp4'}`;
  v.style.background = `url(escenas/${n}_chica.jpg) center/contain no-repeat`;
- abre(t, v);
+ vacia(); $('titulo').textContent = t; $('linea').textContent = s; d.append(v);
+ $('fuente').href = fuente; $('fuente').textContent = fuente.includes('arxiv') ? 'Read the paper' : 'Read at NASA'; $('copia').textContent = 'Copy link';
+ if (!ya) $('grande').showModal();
+ if (deLiga) $('grande').dataset.liga = history.state?.mia ? '' : 1; else barra('#' + nombre(i));
+ const r = v.getBoundingClientRect(), fina = !QUIETO && EN_4K.includes(n) && Math.min(r.height, r.width * 1020 / 1812) * devicePixelRatio > 1200;
+ if (fina) v.onerror = () => { v.onerror = null; v.src = `escenas/${n}.mp4`; v.play().catch(() => {}); };
+ v.src = `escenas/${n}${fina ? '_4k' : ''}.${QUIETO ? 'jpg' : 'mp4'}`;
  if (!QUIETO) v.play().catch(() => {});
  d.scrollLeft = d.scrollWidth * donde - d.clientWidth / 2;
-});
+};
+const sale = () => { if ($('grande').open) $('grande').close(); vacia(); if (cual() >= 0) barra(''); $('grande').dataset.liga = ''; };
+const pasa = k => { const l = alaVista(), j = l.indexOf(actual); ver(l[(j + k + l.length) % l.length]); };
+$('escenas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ver(+b.dataset.i); });
+$('antes').addEventListener('click', () => pasa(-1)); $('sigue').addEventListener('click', () => pasa(1));
+$('grande').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pasa(e.key === 'ArrowLeft' ? -1 : 1); } });
+$('copia').addEventListener('click', e => copia(PAGINA + '#' + nombre(actual), e.target, 'Copy link'));
+$('quiero').addEventListener('click', () => { sale(); $('pedido').elements.oferta.value = 'cat'; $('escena').value = ESCENAS[actual][1]; suma(); $('pedido').scrollIntoView(); });
+addEventListener('popstate', () => { const i = cual(); if (i >= 0) ver(i, true); else if ($('grande').open) sale(); });
+if (cual() >= 0) ver(cual(), true);
+const alto = () => $('menu').classList.toggle('baja', scrollY > 40); alto(); addEventListener('scroll', alto, { passive: true });
 if (!QUIETO) {
  const ve = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .15 });
- document.querySelectorAll('.portada video, .obras video').forEach(v => {
+ document.querySelectorAll('.portada video, .obras video, .pantalla video').forEach(v => {
   v.addEventListener('playing', () => v.classList.add('va'), { once: true });
   ve.observe(v);
  });
 }
-$('cerrar').addEventListener('click', () => $('grande').close());
-$('grande').addEventListener('close', () => { if (!$('grande').open) vacia(); });
+$('cerrar').addEventListener('click', sale);
+$('grande').addEventListener('close', () => { if (!$('grande').open) sale(); });
 
 }
 </script>
