@@ -83,14 +83,14 @@ a{color:inherit;text-underline-offset:.2em}
 #commissions .cabeza p{color:#4b4878}
 #moneda button{background:#ecdcb6;color:#141235}#moneda button:hover{background:#e0cd9f}#moneda [aria-pressed=true]{background:#141235;color:var(--crema)}
 .borrador{display:inline-block;margin-top:20px;padding:8px 12px;border-radius:3px;background:#ffd3c4;color:#5a1409;font-weight:600;font-size:15px}
-.pedido{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-top:36px}
+.pedido{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-top:36px}@media(min-width:901px){.pedido{margin-top:76px}}
 .pedido fieldset{display:grid;align-content:space-between;gap:6px;margin:0;padding:0;border:0}
 .oferta{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px;border-radius:4px;cursor:pointer}
 .oferta img{grid-row:1/3;width:132px;height:88px;object-fit:cover;border-radius:3px}
 .oferta input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .oferta h3{align-self:end;font-size:20px}.oferta small{align-self:start;font-size:16px;line-height:1.4;color:#4b4878}
 .oferta b{grid-column:3;grid-row:1/3;text-align:right;font:650 17px/1.35 "Martian Mono",Consolas,monospace;font-stretch:75%}.oferta b i{display:block;font:500 15px/1.35 "Instrument Sans",system-ui,sans-serif;color:#4b4878}
-.oferta:hover{background:#ecdcb6}
+#ofertas{align-content:start}.oferta:hover{background:#ecdcb6}
 .oferta:has(:checked){background:#141235;color:var(--crema)}.oferta:has(:checked) small,.oferta:has(:checked) b i{color:#c9c6e6}
 .oferta:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
 .nota{padding:clamp(18px,2.2vw,28px);border-radius:4px;background:#17155a;color:var(--crema)}
@@ -321,13 +321,12 @@ const ESCENAS = [
 ];
 const TEMAS = { hole: ['Black hole', 'Black holes'], planet: ['Planet', 'Planets'], galaxy: ['Galaxy', 'Galaxies'] };
 const PESOS = 20;
-const BORRADOR = true, ABIERTO = 'Opening soon. Pick something and see what it would cost.';
+const BORRADOR = false, ABIERTO = 'Opening soon. Pick something and see what it would cost.';
 const OFERTAS = [
-  ['cat', 'Your cat here', 'Your pet, in a helmet, inside one of these scenes.', 20, 7, 3],
-  ['photo', 'Your picture in letters', 'A photo or a short clip of yours, turned into text.', 12, 4, 3],
-  ['loop', 'A small scene', 'A new loop of six to eight seconds. One place, one thing going on.', 70, 14, 2],
-  ['place', 'A big scene', 'Any place or thing: a city, a forest, your street, a far galaxy.', 150, 25, 1],
-  ['science', 'For a talk, a paper or a class', 'Your data or your idea as a figure, a loop or a cover.', null, null, 1],
+  ['cat', 'Your cat here', 'Your pet, in a helmet, inside one of these scenes.', 25, 7, 3],
+  ['loop', 'A small scene', 'A new loop of six to eight seconds. One place, one thing going on.', 90, 14, 2],
+  ['place', 'A big scene', 'Any place or thing: a city, a forest, your street, a far galaxy.', 220, 25, 1],
+  ['science', 'For a talk, a paper or a class', 'Your data or your idea as a figure, a loop or a cover.', 150, null, 1, 'Talk, paper or class'],
 ];
 const EXTRAS = [['pet', 'One more pet or person', 8], ['tall', 'Upright version for phones', 8], ['rush', 'Rush, a third faster', .3], ['sell', 'Commercial use', .4]];
 const FILA = [];
@@ -475,7 +474,7 @@ $('ofertas').innerHTML = OFERTAS.map(([k, t, q], i) => `<label class="oferta"><i
 $('escena').innerHTML = ['Ansky', ...ESCENAS.map(e => e[1])].map(t => `<option>${t}</option>`).join('');
 $('extras').innerHTML = EXTRAS.map(([k, t, n]) => `<label><input type="checkbox" value="${k}">${t}<span></span></label>`).join('');
 const precios = () => {
- $('ofertas').querySelectorAll('b').forEach((b, i) => { const [, , , p, dias] = OFERTAS[i]; b.innerHTML = p ? `from ${dinero(p)}<i>${dias} days</i>` : 'Ask<i>per project</i>'; });
+ $('ofertas').querySelectorAll('b').forEach((b, i) => { const [, , , p, dias] = OFERTAS[i]; b.innerHTML = p ? `from ${dinero(p)}<i>${dias ? dias + ' days' : 'per project'}</i>` : 'Ask<i>per project</i>'; });
  $('extras').querySelectorAll('span').forEach((e, i) => { const n = EXTRAS[i][2]; e.textContent = n < 1 ? `+${n * 100}%` : '+' + dinero(n); });
  for (const b of $('moneda').children) b.setAttribute('aria-pressed', (b.value === 'mxn') === mxn);
  suma();
@@ -489,9 +488,9 @@ const pedido = () => {
 const suma = () => {
  const { o, x, base, total, dias, donde } = pedido();
  $('que').textContent = o[1]; $('enCual').hidden = !donde;
- $('suma').innerHTML = (o[3] ? renglon(o[1], dinero(o[3])) : '') + x.map(([, t, n]) => renglon(t, !o[3] ? 'yes' : dinero(n < 1 ? base * n : n))).join('') + (o[3] ? renglon('From', dinero(total), 'total') + renglon(mxn ? 'In dollars' : 'In pesos', dinero(total, !mxn)) + renglon('Ready in about', dias + ' days') : renglon('Price and days', 'we agree first', 'total'));
+ $('suma').innerHTML = (o[3] ? renglon(o[6] || o[1], dinero(o[3])) : '') + x.map(([, t, n]) => renglon(t, !o[3] ? 'yes' : dinero(n < 1 ? base * n : n))).join('') + (o[3] ? renglon('From', dinero(total), 'total') + renglon(mxn ? 'In dollars' : 'In pesos', dinero(total, !mxn)) + (dias ? renglon('Ready in about', dias + ' days') : renglon('Days', 'we agree first')) : renglon('Price and days', 'we agree first', 'total'));
 };
-const carta = () => { const { o, x, total, dias, donde } = pedido(), idea = $('idea').value.trim(); return `Hi! I would like to order: ${o[1]}${donde ? `, in the ${donde} scene` : ''}.\n${x.length ? `With: ${x.map(e => e[1].toLowerCase()).join('; ')}.\n` : ''}${o[3] ? `The page says from ${dinero(total)} (${dinero(total, !mxn)}), in about ${dias} days.\n` : ''}${idea ? `\nWhat I have in mind: ${idea}\n` : ''}`; };
+const carta = () => { const { o, x, total, dias, donde } = pedido(), idea = $('idea').value.trim(); return `Hi! I would like to order: ${o[1]}${donde ? `, in the ${donde} scene` : ''}.\n${x.length ? `With: ${x.map(e => e[1].toLowerCase()).join('; ')}.\n` : ''}${o[3] ? `The page says from ${dinero(total)} (${dinero(total, !mxn)})${dias ? `, in about ${dias} days` : ''}.\n` : ''}${idea ? `\nWhat I have in mind: ${idea}\n` : ''}`; };
 $('pedido').addEventListener('input', suma); precios();
 $('ofertas').addEventListener('click', e => { const hoja = document.querySelector('.nota'); if (e.target.matches('input') && e.detail && hoja.getBoundingClientRect().top > $('ofertas').getBoundingClientRect().bottom - 1) hoja.scrollIntoView({ behavior: QUIETO ? 'auto' : 'smooth' }); });
 $('pide').addEventListener('click', e => copia(carta(), e.target));
