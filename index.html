@@ -5,12 +5,12 @@
 <title>Scenes in letters</title>
 <meta name="description" content="Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.">
 <meta name="theme-color" content="#0a0920">
-<link rel="canonical" href="https://adolfokaiser.github.io/scenes-in-letters/">
+<link rel="canonical" href="https://scenesinletters.com/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://adolfokaiser.github.io/scenes-in-letters/">
+<meta property="og:url" content="https://scenesinletters.com/">
 <meta property="og:title" content="Small scenes made of letters">
 <meta property="og:description" content="Black holes, planets and galaxies, drawn with nothing but letters, numbers and symbols.">
-<meta property="og:image" content="https://adolfokaiser.github.io/scenes-in-letters/escenas/ansky.jpg">
+<meta property="og:image" content="https://scenesinletters.com/escenas/ansky.jpg">
 <meta property="og:image:width" content="1812">
 <meta property="og:image:height" content="1020">
 <meta name="twitter:card" content="summary_large_image">
@@ -512,7 +512,7 @@ const reloj = () => {
 };
 reloj(); setInterval(reloj, 1000);
 const nombre = i => ESCENAS[i][1].toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-'), cual = () => ESCENAS.findIndex((_, i) => '#' + nombre(i) === location.hash);
-const PAGINA = 'https://adolfokaiser.github.io/scenes-in-letters/';
+const PAGINA = 'https://scenesinletters.com/';
 const barra = h => { const mia = history.state?.mia; try { history[h && !mia && !$('grande').dataset.liga ? 'pushState' : 'replaceState'](h && !$('grande').dataset.liga || mia ? { mia: true } : null, '', h || location.pathname + location.search); } catch {} };
 let actual = 0;
 const vacia = () => { const v = $('dentro').querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } $('dentro').replaceChildren(); };
