@@ -559,14 +559,20 @@ const deCerca = async (fijo, sigue = () => {}) => {
   pone(gl.FRAGMENT_SHADER, `precision highp float;precision highp int;
    uniform sampler2D letras,celdas,foto;uniform vec2 tam,foco,sitio,marco;uniform float alto,dpr,escala,final,cerca,orilla;uniform vec4 textos[3];uniform ivec2 cuantas;out vec4 sale;
    vec3 en(ivec2 n,int piso){n=clamp(n,ivec2(0),cuantas-1);return texelFetch(celdas,n+ivec2(0,cuantas.y*piso),0).rgb;}
+   vec2 en16(float i,vec2 d){return(vec2(mod(i,16.),floor(i/16.))+d)/vec2(16.,12.);}
    void main(){
     vec2 c=vec2(gl_FragCoord.x,alto-gl_FragCoord.y)/dpr,q=foco+(c-sitio)/escala;
     vec3 lejos=texture(foto,q/tam,-.75).rgb;
     vec2 z=(q+vec2(0.,${SOBRA}.))/vec2(${CELDA}.),d=fract(z),b=z-.5,w=fract(b);ivec2 n=ivec2(floor(z)),m=ivec2(floor(b));
     vec3 fondo=mix(mix(en(m,2),en(m+ivec2(1,0),2),w.x),mix(en(m+ivec2(0,1),2),en(m+ivec2(1,1),2),w.x),w.y);
-    float i=floor(en(n,0).r*127.5+.25),paso=1./(escala*dpr);
-    vec2 uv=(vec2(mod(i,16.),floor(i/16.))+d)/vec2(16.,8.),g=paso/vec2(${CELDA}.)/vec2(16.,8.);
-    float hay=textureGrad(letras,uv,vec2(g.x,0.),vec2(0.,g.y)).r;vec3 letra=fondo*mix(mix(1.,.45,cerca),1.,hay)+en(n,1)*hay;
+    float i=floor(en(n,0).r*127.5+.25);
+    vec2 g=1./(escala*dpr*vec2(${CELDA}.)*vec2(16.,12.)),h=z+.5;ivec2 o=ivec2(floor(h));g*=mix(mix(.75,.5,clamp(4.*final*dpr-3.5,0.,1.)),1.,smoothstep(1.,1.6,escala/final));
+    float hay=textureGrad(letras,en16(i,d),vec2(g.x,0.),vec2(0.,g.y)).r,junto=textureLod(letras,en16(i,clamp(d,.08,.92)),3.2).r;
+    float de=textureGrad(letras,en16(128.+floor(en(o,0).g*127.5+.25),fract(h)),vec2(g.x,0.),vec2(0.,g.y)).r;
+    vec3 atras=mix(mix(en(m,3),en(m+ivec2(1,0),3),w.x),mix(en(m+ivec2(0,1),3),en(m+ivec2(1,1),3),w.x),w.y);
+    float claro=clamp((max(atras.r,max(atras.g,atras.b))*255.-75.)/60.,0.,1.);
+    atras=min(atras*(.42+.1*claro+(1.55+1.45*claro)*de*(1.-(.9-.35*claro)*clamp(1.7*junto,0.,1.))),.933);
+    vec3 letra=1.-(1.-fondo*mix(mix(1.,.45,cerca),1.,hay)-en(n,1)*hay)*(1.-atras);
     float peso=i>94.5?0.:smoothstep(2.6,3.6,4.*escala*dpr);
     if(i>94.5)lejos*=mix(1.,.45,cerca);vec3 r=mix(lejos,letra,peso);
     float sombra=0.;for(int k=0;k<3;k++){vec2 e=max(max(textos[k].xy-c,c-textos[k].zw),0.);sombra=max(sombra,1.-smoothstep(0.,mix(150.,90.,orilla),length(e)));}
@@ -584,7 +590,7 @@ const deCerca = async (fijo, sigue = () => {}) => {
    gl.uniform1i(U(k), i);
   });
   const TW = vertical ? 980 : 1812, TH = 1020, FOCO = vertical ? [462, 296] : [1002, 296];
-  gl.uniform2f(U('tam'), TW, TH); gl.uniform2f(U('foco'), ...FOCO); gl.uniform2i(U('cuantas'), celdas.naturalWidth, celdas.naturalHeight / 3);
+  gl.uniform2f(U('tam'), TW, TH); gl.uniform2f(U('foco'), ...FOCO); gl.uniform2i(U('cuantas'), celdas.naturalWidth, celdas.naturalHeight / 4);
   const cuadro = x => {
    const W = caja.clientWidth, H = caja.clientHeight, dpr = Math.min(devicePixelRatio, 3, 2800 / W), an = Math.round(W * dpr), al = Math.round(H * dpr);
    if (lienzo.width !== an || lienzo.height !== al) { lienzo.width = an; lienzo.height = al; gl.viewport(0, 0, an, al); }
